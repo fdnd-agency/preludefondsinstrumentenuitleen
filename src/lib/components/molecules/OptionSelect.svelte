@@ -1,3 +1,22 @@
+<script>
+  let {
+    name,
+    label,
+    options = [],
+    required = false
+  } = $props();
+</script>
+
+<label>
+  <span>{label}</span>
+  <select {name} {required}>
+    {#each options as option}
+      <option value={option}>{option}</option>
+    {/each}
+  </select>
+</label>
+
+
 <style>
     label {
         display: grid;

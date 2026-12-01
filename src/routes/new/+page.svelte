@@ -1,5 +1,7 @@
 <script>
     import TextInput from "$lib/components/molecules/InputText.svelte";
+    import OptionSelect from "$lib/components/molecules/OptionSelect.svelte";
+
     let { data, form } = $props();
     $effect(() => {
         if (form?.success) {
@@ -25,14 +27,12 @@
         placeholder="Serienummer"
     />
 
-      <label>
-        <span>Type</span>
-        <select name="instrument" required>
-          {#each data.instruments as instrument}
-            <option value={instrument}>{instrument}</option>
-          {/each}
-        </select>
-      </label>
+    <OptionSelect
+        name="instrument"
+        label="Type"
+        options={data.instruments}
+        required
+    />
 
     <TextInput
         name="brand"
@@ -80,29 +80,6 @@
 
         button {
             margin: 0 auto;
-        }
-    }
-    label {
-        display: grid;
-        grid-template-columns: min-content 1fr;
-        font-weight: var(--font-weight-bold);
-        font-size: var(--font-size-body-lg);
-        text-wrap: nowrap;
-
-        select {
-            font-size: var(--font-size-body-lg);
-            padding: var(--space-md);
-            border: solid var(--space-3xs) var(--primary-neutral);
-            border-radius: var(--space-md);
-            grid-column: 1/-1;
-            background-color: var(--neutral-white);
-            @media (prefers-reduced-motion: no-preference) {
-                transition: ease-in-out 0.3s;
-            }
-            &:focus {
-                outline-offset: calc(var(--space-xs) * -1);
-                outline: var(--space-3xs) solid var(--primary-neutral);
-            }
         }
     }
 </style>
