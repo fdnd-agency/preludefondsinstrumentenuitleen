@@ -84,14 +84,6 @@
         font-size: var(--font-size-body-lg);
         text-wrap: nowrap;
 
-        &:has(input:user-invalid) span::after {
-            color: var(--caution-neutral);
-            content: " Dit veld is verplicht";
-            font-size: var(--font-size-body-md);
-            line-height: var(--line-height-body);
-            font-weight: var(--font-weight-regular);
-        }
-
         select {
             font-size: var(--font-size-body-lg);
             padding: var(--space-md);
