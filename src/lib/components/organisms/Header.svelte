@@ -1,5 +1,5 @@
 <script>
-    import logo from '$lib/assets/favicon.svg';
+    import logo from '$lib/assets/icons/favicon.svg';
 </script>
 
 <nav>
