@@ -15,7 +15,6 @@
         <th scope="col">Instrument</th>
         <th scope="col">Merk</th>
         <th scope="col">Eigendom van</th>
-        <th scope="col">Details</th>
       </tr>
     </thead>
 
@@ -26,7 +25,6 @@
           <td><a href="/details/{key}">{instrument ?? "onbekend"}</a></td>
           <td>{brand ?? "onbekend"}</td>
           <td>{property ?? "onbekend"}</td>
-          <td><a href="/details/{key}">Bekijk</a></td>
         </tr>
       {/each}
     </tbody>
@@ -50,7 +48,7 @@
     th {
       padding: var(--space-md);
       border: var(--space-3xs) solid var(--primary-lighter);
-      text-align: left;
+      text-align: center;
     }
 
     td {
@@ -62,6 +60,15 @@
         transparent
       );
       font-size: var(--font-size-body-sm);
+      text-align: center;
+    }
+
+    tr {
+      position: relative;
+    }
+
+    tr:has(a:hover) {
+      background-color: var(--primary-lightest);
     }
 
     th:nth-of-type(n + 3),
@@ -73,8 +80,22 @@
       }
     }
   }
-
   a {
+    text-decoration: none;
     color: var(--neutral-darkest);
+
+    &:focus {
+      outline: none;
+
+      &::after {
+        outline: var(--space-3xs) solid var(--primary-neutral);
+      }
+    }
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+    }
   }
 </style>
