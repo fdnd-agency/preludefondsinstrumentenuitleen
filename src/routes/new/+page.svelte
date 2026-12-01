@@ -1,12 +1,17 @@
 <script>
     import TextInput from "$lib/components/molecules/InputText.svelte";
-    let { data } = $props();
+    let { data, form } = $props();
+    $effect(() => {
+        if (form?.success) {
+            alert('Instrument opgeslagen!');
+        }
+    });
 </script>
 
 <main>
   <h1>Instrument Toevoegen</h1>
 
-  <form method="POST" class="instrument-form">
+  <form method="POST">
     <TextInput
         name="name"
         label="Naam instrument"
@@ -22,7 +27,7 @@
 
       <label>
         <span>Type</span>
-        <select name="type" required>
+        <select name="instrument" required>
           {#each data.instruments as instrument}
             <option value={instrument}>{instrument}</option>
           {/each}

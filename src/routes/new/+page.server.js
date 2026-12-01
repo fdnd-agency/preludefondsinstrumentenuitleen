@@ -1,3 +1,5 @@
+import { error } from '@sveltejs/kit';
+
 const baseUrl = 'https://fdnd-agency.directus.app/items/preludefonds_instruments/'
 
 const instruments = [
@@ -39,7 +41,7 @@ export const actions = {
     const property = get('property');
 
     if (
-      [name, serial_number, brand, property].some((value) => !value) ||
+      [name].some((value) => !value) ||
       !instruments.includes(instrument)
     ) {
       error(400, 'Vul alle velden correct in.');
@@ -73,6 +75,7 @@ export const actions = {
       })
     });
 
-    if (!instrumentResponse.ok) error(502, 'Instrument kon niet worden opgeslagen.');;
+    if (!instrumentResponse.ok) error(502, 'Instrument kon niet worden opgeslagen.');
+	return { success: true };
   }
 };
