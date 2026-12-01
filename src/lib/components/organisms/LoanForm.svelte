@@ -1,19 +1,19 @@
 <script>
-    import TextInput from "$lib/components/molecules/InputText.svelte";
-    import TextArea from "$lib/components/molecules/InputTextArea.svelte";
+    import InputText from "$lib/components/atoms/InputText.svelte";
+    import InputTextArea from "$lib/components/atoms/InputTextArea.svelte";
     let { instrument, action } = $props();
 </script>
 
 <form method="post" action="?/{action}">
     <input type="hidden" name="id" value={instrument.id} />
-    <TextInput
+    <InputText
         name="performed_by"
         label="Docent"
         placeholder="Naam docent"
         required
     />
 
-    <TextInput
+    <InputText
         name="involved_party"
         label="Student"
         placeholder="Naam student"
@@ -22,7 +22,7 @@
         required
     />
 
-    <TextArea name="note" label="Notitie" placeholder="Notitie over het lenen" />
+    <InputTextArea name="note" label="Notitie" placeholder="Notitie over het lenen" />
 
     {#if instrument.status === "Uitgeleend"}
         <button type="submit" class="primary button">Innemen</button>
