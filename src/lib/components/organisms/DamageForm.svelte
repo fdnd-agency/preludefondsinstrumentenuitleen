@@ -1,24 +1,26 @@
 <script>
-    import TextInput from "$lib/components/molecules/InputText.svelte";
-    import TextArea from "$lib/components/molecules/InputTextArea.svelte";
+    import InputText from "$lib/components/atoms/InputText.svelte";
+    import InputTextArea from "$lib/components/atoms/InputTextArea.svelte";
     let { instrument } = $props();
 </script>
 
 <form method="post" action="?/reportDamage">
     <input type="hidden" name="id" value={instrument.id} />
-    <TextInput
+    <InputText
         name="performed_by"
         label="Docent"
         placeholder="Naam docent"
         required
     />
-    <TextInput
+
+    <InputText
         name="involved_party"
         label="Student"
         placeholder="Naam student"
         required
     />
-    <TextArea
+    
+    <InputTextArea
         name="note"
         label="Omschrijf de schade"
         placeholder="Korte omschrijving van de schade"
