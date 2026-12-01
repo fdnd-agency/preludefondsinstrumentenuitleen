@@ -20,7 +20,7 @@
 <section>
     <h2>Gerelateerde instrumenten</h2>
     <div class="wrapper">
-        <button onclick={() => scrollCarousel(-1)} class:js-enabled={jsEnabled}
+        <button aria-label="Vorige instrumenten" onclick={() => scrollCarousel(-1)} class:js-enabled={jsEnabled}
             >←</button
         >
         <div class="carousel" bind:this={carousel}>
@@ -28,7 +28,7 @@
                 <Preview {item} />
             {/each}
         </div>
-        <button onclick={() => scrollCarousel(1)} class:js-enabled={jsEnabled}
+        <button aria-label="Volgende instrumenten" onclick={() => scrollCarousel(1)} class:js-enabled={jsEnabled}
             >→</button
         >
     </div>
