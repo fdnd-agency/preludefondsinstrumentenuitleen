@@ -18,10 +18,10 @@
         width: 100vw;
         margin-bottom: var(--space-md);
         filter:drop-shadow(0 3px 1px var(--neutral-light-grey));
-
+        container-type: inline-size;
         div{
             margin: 0 var(--space-xs);
-            @media (min-width: 660px) {
+            @container (min-width: 660px) {
             max-width: clamp(550px, 95%, 1200px);
             margin-inline: auto;
             }
