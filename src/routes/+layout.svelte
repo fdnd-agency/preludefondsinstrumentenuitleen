@@ -1,5 +1,5 @@
 <script>
-	import favicon from '$lib/assets/favicon.svg';
+	import favicon from '$lib/assets/icons/favicon.svg';
 	import '../app.css'
 	import Header from '$lib/components/organisms/Header.svelte'
 	let { children } = $props();
