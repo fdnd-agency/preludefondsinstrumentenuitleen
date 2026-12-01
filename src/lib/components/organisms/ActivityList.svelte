@@ -67,7 +67,7 @@
             interpolate-size: allow-keywords;
         }
 
-        @media (min-width: 660px) {
+        @container (min-width: 660px) {
             max-width: clamp(550px, 95%, 1200px);
             margin-inline: auto;
         }

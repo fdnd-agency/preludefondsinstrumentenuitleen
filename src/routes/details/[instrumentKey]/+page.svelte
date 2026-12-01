@@ -9,9 +9,6 @@
     let related = $derived(data.related);
 </script>
 
-<main>
-    <Details {instrument} />
-    <PreviewCarrousel {related}/>
-
-    <ActivityList {log} />
-</main>
+<Details {instrument} />
+<PreviewCarrousel {related} />
+<ActivityList {log} />

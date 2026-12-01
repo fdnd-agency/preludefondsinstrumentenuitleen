@@ -1,8 +1,8 @@
 <script>
-  import checkIcon from "$lib/assets/check-circle.svg";
-  import notDisturnIcon from "$lib/assets/do_not_disturb_on.svg";
-  import alertIcon from "$lib/assets/alert-triangle.svg";
-  import arrowicon from "$lib/assets/arrow.svg";
+  import checkIcon from "$lib/assets/icons/check-circle.svg";
+  import notDisturnIcon from "$lib/assets/icons/do_not_disturb_on.svg";
+  import alertIcon from "$lib/assets/icons/alert-triangle.svg";
+  import arrowicon from "$lib/assets/icons/arrow.svg";
 
   import Filters from "$lib/components/organisms/filterInstruments.svelte";
 
@@ -24,7 +24,6 @@
     <Filters bind:selectedStatus />
   </header>
 
-  <main>
     <section class="table-instrument">
       <table>
         <thead>
@@ -79,7 +78,6 @@
         </tbody>
       </table>
     </section>
-  </main>
 </div>
 
 <style>
