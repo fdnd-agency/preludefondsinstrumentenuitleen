@@ -1,11 +1,26 @@
 const baseUrl = 'https://fdnd-agency.directus.app/items/preludefonds_instruments/'
 
 const types = [
-  'Snaarinstrument',
-  'Blaasinstrument',
-  'Toetsinstrument',
-  'Slagwerk',
-  'Overig'
+'Gitaar',
+'Gitaar 3/4',
+'Basgitaar',
+'Elektrische gitaar',
+'Cello',
+'Viool',
+'Ukelele',
+'Harp',
+'Blokfluit',
+'Dwarsfluit',
+'Hoorn',
+'Altsaxofoon',
+'Tenorsaxofoon',
+'Baritonsaxofoon',
+'Trompet',
+'Trombone',
+'Hobo',
+'Bugel',
+'Klarinet',
+'Keyboard'
 ];
 
 export function load() {
