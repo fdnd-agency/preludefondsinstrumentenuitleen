@@ -1,20 +1,15 @@
-<main>
-    <div class="button-showcase">
-        <a href="#" class="primary button">Primary</a>
+<div class="button-showcase">
+    <a href="#" class="primary button">Primary</a>
 
-        <button class="secondary button">Secondary</button>
+    <button class="secondary button">Secondary</button>
 
-        <a href="" class="danger button">Danger</a>
-
-    </div>
-</main>
-
+    <a href="" class="danger button">Danger</a>
+</div>
 
 <style>
-.button-showcase{
-    display: flex;
-    gap: 4rem;
-    margin: var(--space-xl);
-}
-
+    .button-showcase {
+        display: flex;
+        gap: 4rem;
+        margin: var(--space-xl);
+    }
 </style>

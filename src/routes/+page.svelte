@@ -24,7 +24,6 @@
     <Filters bind:selectedStatus />
   </header>
 
-  <main>
     <section class="table-instrument">
       <table>
         <thead>
@@ -79,7 +78,6 @@
         </tbody>
       </table>
     </section>
-  </main>
 </div>
 
 <style>
