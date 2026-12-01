@@ -1,46 +1,46 @@
 const baseUrl = 'https://fdnd-agency.directus.app/items/preludefonds_instruments/'
 
-const types = [
-'Gitaar',
-'Gitaar 3/4',
-'Basgitaar',
-'Elektrische gitaar',
-'Cello',
-'Viool',
-'Ukelele',
-'Harp',
-'Blokfluit',
-'Dwarsfluit',
-'Hoorn',
-'Altsaxofoon',
-'Tenorsaxofoon',
-'Baritonsaxofoon',
-'Trompet',
-'Trombone',
-'Hobo',
-'Bugel',
-'Klarinet',
-'Keyboard'
+const instruments = [
+    'Gitaar',
+    'Gitaar 3/4',
+    'Basgitaar',
+    'Elektrische gitaar',
+    'Cello',
+    'Viool',
+    'Ukelele',
+    'Harp',
+    'Blokfluit',
+    'Dwarsfluit',
+    'Hoorn',
+    'Altsaxofoon',
+    'Tenorsaxofoon',
+    'Baritonsaxofoon',
+    'Trompet',
+    'Trombone',
+    'Hobo',
+    'Bugel',
+    'Klarinet',
+    'Keyboard'
 ];
 
 export function load() {
-  return { types };
+  	return { instruments };
 }
 
 export const actions = {
-  default: async ({ request, fetch }) => {
+ default: async ({ request, fetch }) => {
     const form = Object.fromEntries(await request.formData());
     const get = (field) => String(form[field] ?? '').trim();
 
     const name = get('name');
     const serial_number = get('serial_number');
-    const type = get('type');
+    const instrument = get('instrument');
     const brand = get('brand');
     const property = get('property');
 
     if (
       [name, serial_number, brand, property].some((value) => !value) ||
-      !types.includes(type)
+      !instruments.includes(instrument)
     ) {
       error(400, 'Vul alle velden correct in.');
     }
@@ -65,7 +65,7 @@ export const actions = {
       body: JSON.stringify({
         name,
         serial_number,
-        type,
+        instrument,
         brand,
         property,
         status: 'Beschikbaar',

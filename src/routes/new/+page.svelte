@@ -23,8 +23,8 @@
       <label>
         <span>Type</span>
         <select name="type" required>
-          {#each data.types as type}
-            <option value={type}>{type}</option>
+          {#each data.instruments as instrument}
+            <option value={instrument}>{instrument}</option>
           {/each}
         </select>
       </label>
