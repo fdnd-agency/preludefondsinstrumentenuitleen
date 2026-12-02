@@ -1,6 +1,6 @@
 <script>
-  import TextInput from "$lib/components/molecules/InputText.svelte";
-  import OptionSelect from "$lib/components/molecules/OptionSelect.svelte";
+  import InputText from "$lib/components/atoms/InputText.svelte";
+  import InputSelect from "$lib/components/molecules/InputSelect.svelte";
 
   let { data, form } = $props();
 
@@ -14,33 +14,33 @@
 <h1>Instrument Toevoegen</h1>
 
 <form method="POST">
-    <TextInput
+    <InputText
       name="name"
       label="Naam instrument"
       placeholder="Naam instrument"
       required
     />
 
-    <TextInput
+    <InputText
       name="serial_number"
       label="Serienummer"
       placeholder="Serienummer"
     />
 
-    <OptionSelect
+    <InputSelect
       name="instrument"
       label="Type"
       options={data.instruments}
       required
     />
 
-    <TextInput
+    <InputText
       name="brand"
       label="Merk"
       placeholder="Merk"
     />
 
-    <TextInput
+    <InputText
       name="property"
       label="Eigendom van"
       placeholder="Cool of extern"
