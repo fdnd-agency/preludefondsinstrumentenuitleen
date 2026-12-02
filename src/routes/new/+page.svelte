@@ -4,12 +4,12 @@
     let { data, form } = $props();
 </script>
 
-<main>
+<section>
     <InstrumentNew {data} {form} />
-</main>
+</section>
 
 <style>
-    main {
+    section {
         display: grid;
         margin: 0 var(--space-xs);
         gap: var(--space-2xs) 0;
