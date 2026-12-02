@@ -138,8 +138,12 @@
     display: none;
   }
 
+  nav{
+    container: nav / inline-size;
+  }
+
   /* Tablet and Desktop */
-  @media (min-width: 489px) {
+  @container nav (min-width: 489px) {
     .filters-mobile {
       display: none;
     }
