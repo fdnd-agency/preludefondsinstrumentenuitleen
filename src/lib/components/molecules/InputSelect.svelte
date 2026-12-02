@@ -8,7 +8,7 @@
 </script>
 
 <label>
-  <span>{label}</span>
+  {label}
   <select {name} {required}>
     {#each options as option}
       <option value={option}>{option}</option>
