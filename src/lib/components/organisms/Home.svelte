@@ -66,21 +66,21 @@
 
 	.preview {
 		grid-column: 1 / -1;
-		background-color: var(--neutral-light-grey);
+		background-color: var(--neutral-faint-grey);
 		padding: var(--space-lg);
 		border-radius: 1em;
         min-height: 15em;
 	}
 
 	.damage {
-		background-color: var(--neutral-light-grey);
+		background-color: var(--neutral-faint-grey);
 		padding: var(--space-lg);
 		border-radius: 1em;
         min-height: 15em;
 	}
 
 	.actions {
-		background-color: var(--neutral-light-grey);
+		background-color: var(--neutral-faint-grey);
 		padding: var(--space-lg);
 		border-radius: 1em;
         min-height: 15em;

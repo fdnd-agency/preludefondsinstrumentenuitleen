@@ -12,8 +12,10 @@
 <style>
     section{
 		margin: 0;
-		border: var(--space-md) solid var(--primary-lightest);
+		border: var(--space-md) solid var(--primary-lighter);
+		border-radius: var(--space-md);
 		color: var(--neutral-white);
+		background-color: var(--primary-lightest);
 		padding: var(--space-xl);
 		min-height: 100vh;
 		box-sizing: border-box;
