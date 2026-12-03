@@ -48,9 +48,12 @@ export const actions = {
         }
 
         const slug = name
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
             .toLowerCase()
-            .replace(/\s+/g, '-')
-            .replace(/[^a-z0-9-]/g, '');
+            .trim()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '');
 
         const keysResponse = await fetch(`${baseUrl}?fields=key&limit=-1`);
 
