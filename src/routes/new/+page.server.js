@@ -1,4 +1,4 @@
-import { error } from '@sveltejs/kit';
+import { error, redirect } from '@sveltejs/kit';
 
 const baseUrl = 'https://fdnd-agency.directus.app/items/preludefonds_instruments/';
 
@@ -24,8 +24,11 @@ async function getInstrumentTypes(fetch) {
     ].sort();
 }
 
-export async function load({ fetch }) {
-    return { instruments: await getInstrumentTypes(fetch) };
+export async function load({ fetch, url }) {
+    return {
+        instruments: await getInstrumentTypes(fetch),
+        success: url.searchParams.has('success')
+    };
 }
 
 export const actions = {
@@ -83,6 +86,8 @@ export const actions = {
             error(502, 'Instrument kon niet worden opgeslagen.');
         }
 
-        return { success: true };
+        const url = new URL(request.url);
+
+        redirect(303, `${url.pathname}?success`);
     }
 };

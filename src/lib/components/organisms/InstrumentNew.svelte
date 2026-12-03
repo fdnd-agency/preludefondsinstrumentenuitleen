@@ -2,13 +2,7 @@
     import InputText from "$lib/components/atoms/InputText.svelte";
     import InputSelect from "$lib/components/molecules/InputSelect.svelte";
 
-    let { data, form } = $props();
-
-    $effect(() => {
-        if (form?.success) {
-            alert("Instrument opgeslagen!");
-        }
-    });
+    let { data } = $props();
 </script>
 
 <h1>Instrument Toevoegen</h1>
