@@ -1,6 +1,9 @@
 ## Teamafspraken 
 
-- Elke lesdag houden we een korte standup
+- Elke dag houden we om `13:45` een korte standup (online `voor 10 uur`)
+- Elke dag houden we voor `17:00` een korte sitdown (Wat heb je die dag af kunnen krijgen)
+- De scrum leader geeft elke week aan wat aan het eind van de week af moet
+- De wekelijkse planning wordt op teams gedeeld.
 - Taken en voortgang houden we bij in het projectboard
 - Iedere taak heeft een duidelijke hoofdverantwoordelijke
 - We starten taken aan de hand van issues
@@ -11,7 +14,7 @@
 - We reviewen elkaars werk voordat het wordt gemerged
 - We ondersteunen elkaar bij onze persoonlijke leerdoelen.
 - We spreken elkaar aan als het nodig 
-- Aan het einde van iedere week reflecteren we kort op onze samenwerking 
+- Elke vrijdag reflecteren we kort op onze samenwerking en maken we een nieuwe planning voor de volgende week
 
 ## Workflow
 We werken vanuit kleine en duidelijke issues (proces en doel moet navolgbaar zijn)
@@ -52,7 +55,7 @@ type: korte beschrijving #issuenummer
 - `docs:` documentatie
 - `Refactor:` code verbeteren zonder de functionaliteit te veranderen
 - `test:` tests toevoegen of aanpassen
-- `style: wat toegevoegd of veranderd aan de styling`
+- `style:` wat toegevoegd of veranderd aan de styling
   
 > Iedere relevante commit verwijst naar het bijbehorende issue
 
