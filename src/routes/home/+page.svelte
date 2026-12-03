@@ -5,24 +5,21 @@
     const instruments = $derived(data.instruments);
 </script>
 
-<main class="container">
+<section>
 	<Home {data}/>
-</main>
+</section>
 
 <style>
-    main{
+    section{
 		margin: 0;
-		@media (min-width: 650px){
-        	margin-left: 15vw;
-        	margin-right: 15vw;
-		}
-    }
-
-	.container {
-		background-color: var(--primary-lighter);
+		border: var(--space-md) solid var(--primary-lightest);
 		color: var(--neutral-white);
 		padding: var(--space-xl);
 		min-height: 100vh;
 		box-sizing: border-box;
-	}
+		@container (min-width: 650px){
+        	margin-left: 15vw;
+        	margin-right: 15vw;
+		}
+    }
 </style>
