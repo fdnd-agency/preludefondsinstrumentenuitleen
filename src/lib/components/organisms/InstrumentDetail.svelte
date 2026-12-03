@@ -1,12 +1,101 @@
 <script>
   import Picture from "$lib/components/atoms/Picture.svelte";
+  import gsap from "gsap";
+  import { onMount } from "svelte";
   let { instrument } = $props();
+
+  // gsap
+  let titleAnimation;
+  let buttonAnimation;
+  let detailAnimation;
+  let pictureAnimation;
+  let title;
+  let checkbox;
+  let detailSection;
+  let gradient;
+  let loanbutton;
+  let damagebutton;
+  let changebutton;
+  let status;
+  let detailPicture;
+
+  onMount(() => {
+    titleAnimation = gsap.to(title, {
+      y: 20,
+      rotation: 10,
+      duration: 2,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut",
+      paused: true,
+      repeatRefresh: true,
+    });
+
+    buttonAnimation = gsap.to([loanbutton, damagebutton, changebutton], {
+      scale: "random(0.8, 1.5)",
+      duration: 1,
+      repeat: -1,
+      yoyo: true,
+      stagger: 0.3,
+      ease: "sine.inOut",
+      paused: true,
+      repeatRefresh: true,
+    });
+
+    detailAnimation = gsap.to(detailSection, {
+      rotation: "random(-10, 10)",
+      duration: 0.7,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut",
+      paused: true,
+      repeatRefresh: true,
+    });
+
+    pictureAnimation = gsap.to(detailPicture, {
+      rotation: "random(-25, 25)",
+      scale: "random(.9, 1.3)",
+      duration: 1,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut",
+      paused: true,
+      repeatRefresh: true,
+
+      borderTopLeftRadius: "random(0, 200)",
+      borderTopRightRadius: "random(0, 200)",
+      borderBottomLeftRadius: "random(0, 200)",
+      borderBottomRightRadius: "random(0, 200)",
+    });
+
+    return () => {
+      titleAnimation.kill();
+      buttonAnimation.kill();
+      detailAnimation.kill();
+      pictureAnimation.kill();
+    };
+  });
+
+  function toggle() {
+    const method = checkbox.checked ? "play" : "reverse";
+
+    titleAnimation[method]();
+    buttonAnimation[method]();
+    detailAnimation[method]();
+    pictureAnimation[method]();
+  }
 </script>
 
-<h1>{instrument.name}</h1>
-<div class="container">
-  <section>
+<h1 bind:this={title}>{instrument.name}</h1>
+
+<label class="slide-box">
+  <input type="checkbox" bind:this={checkbox} onchange={toggle} />
+</label>
+
+<div class="container" bind:this={gradient}>
+  <section bind:this={detailSection}>
     <h2
+      bind:this={status}
       class={instrument.status?.toLowerCase().replace(" ", "-") ?? "Onbekend"}
     >
       {instrument.status ?? "Onbekend"}
@@ -49,13 +138,33 @@
 
     <div class="action-buttons">
       {#if instrument.status === "Uitgeleend"}
-        <a href="/takeBack/{instrument.key}" class="button primary">Innemen</a>
+        <a
+          href="/takeBack/{instrument.key}"
+          class="button primary"
+          bind:this={loanbutton}
+        >
+          Innemen
+        </a>
       {:else if instrument.status === "Beschikbaar"}
-        <a href="/loanOut/{instrument.key}" class="button primary">Uitlenen</a>
+        <a
+          href="/loanOut/{instrument.key}"
+          class="button primary"
+          bind:this={loanbutton}
+        >
+          Uitlenen
+        </a>
       {:else}
-        <a href="#" class="button primary" inert>Onbeschikbaar</a>
+        <a href="#" class="button primary" bind:this={loanbutton} inert>
+          Onbeschikbaar
+        </a>
       {/if}
-      <a href="/damage/{instrument.key}" class="button danger">Schade melden</a>
+      <a
+        href="/damage/{instrument.key}"
+        class="button danger"
+        bind:this={damagebutton}
+      >
+        Schade melden
+      </a>
     </div>
 
     <h3>Details</h3>
@@ -81,14 +190,15 @@
       </div>
     </dl>
 
-    <a href="#" class="button secondary">Aanpassen</a>
-
-    <Picture
-      src={instrument.photo.id}
-      width="450"
-      height="450"
-      alt={instrument.name}
-    />
+    <a href="#" class="button secondary" bind:this={changebutton}>Aanpassen</a>
+    <div class="picture" bind:this={detailPicture}>
+      <Picture
+        src={instrument.photo.id}
+        width="450"
+        height="450"
+        alt={instrument.name}
+      />
+    </div>
   </section>
 </div>
 
@@ -112,15 +222,15 @@
     color: var(--positive-neutral);
   }
 
-  .container{
+  .container {
     container: details / inline-size;
-
   }
 
   section {
     display: grid;
     margin: 0 var(--space-xs);
     gap: var(--space-2xs) 0;
+    margin-bottom: var(--space-xl);
 
     @container details (min-width: 660px) {
       grid-template-columns: 1fr 1fr;
@@ -134,7 +244,7 @@
 
     h2 {
       grid-row: 2;
-    @container details (min-width: 660px) {
+      @container details (min-width: 660px) {
         grid-row: 1;
         grid-column: 2;
       }
@@ -152,14 +262,14 @@
     }
 
     dl:first-of-type {
-    @container details (min-width: 660px) {
+      @container details (min-width: 660px) {
         grid-column: 2;
         grid-row: 2;
       }
     }
 
     dl:nth-of-type(2) {
-    @container details (min-width: 660px) {
+      @container details (min-width: 660px) {
         grid-column: 2;
         grid-row: 3;
       }
@@ -170,43 +280,45 @@
       flex-direction: column;
       gap: var(--space-xs) 0;
 
-    @container details (min-width: 660px) {
+      @container details (min-width: 660px) {
         grid-column: 2;
         grid-row: 4;
       }
       a {
         width: 100%;
-    @container details (min-width: 660px) {
+        @container details (min-width: 660px) {
           width: 250px;
         }
       }
     }
 
     h3 {
-    @container details (min-width: 660px) {
+      @container details (min-width: 660px) {
         grid-column: 2;
         grid-row: 5;
         align-self: end;
       }
     }
     dl:last-of-type {
-    @container details (min-width: 660px) {
+      @container details (min-width: 660px) {
         grid-column: 2;
         grid-row: 6;
       }
     }
     .button.secondary {
       width: 100%;
-    @container details (min-width: 660px) {
+      @container details (min-width: 660px) {
         width: 250px;
         grid-column: 2;
         grid-row: 7;
       }
     }
-    :global(picture) {
+    .picture {
       grid-row: 1;
       height: 350px;
-    @container details (min-width: 660px) {
+      overflow: hidden;
+      corner-shape: scoop;
+      @container details (min-width: 660px) {
         grid-column: 1 / auto;
         grid-row: 1/-1;
         height: 100%;
@@ -218,6 +330,46 @@
   .button:focus {
     @container details (max-width: 660px) {
       scale: none;
+    }
+  }
+
+  .slide-box {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding-block: 0.25em;
+
+    input {
+      cursor: inherit;
+      appearance: none;
+      margin: 0;
+      width: 3em;
+      aspect-ratio: 2/1;
+      background-color: var(--neutral-soft-grey);
+      border-radius: 2.5rem;
+      border: 1px solid var(--neutral-dark-grey);
+      transition: 0.3s;
+
+      &::after {
+        content: "";
+        height: 100%;
+        display: block;
+        aspect-ratio: 1;
+        border-radius: inherit;
+        transition: 0.3s;
+        background-color: var(--primary-neutral);
+        border: 1px solid var(--primary-dark);
+      }
+
+      &:checked {
+        background-color: var(--primary-lightest);
+      }
+
+      &:checked::after {
+        translate: 100%;
+        background-color: var(--primary-light);
+      }
     }
   }
 </style>

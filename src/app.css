@@ -293,3 +293,12 @@ h5 {
 
     }
 }
+
+/* gsap geklooi */
+
+body {
+    --color-one: white;
+    --color-two: white;
+
+    background: repeating-radial-gradient(var(--color-one), var(--color-two) 50px);
+}
