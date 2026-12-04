@@ -10,6 +10,13 @@
 
     const centerCharacters = Array.from('cool kunst en cultuur');
 
+    const randomPastel = () => {
+        const h = gsap.utils.random(0, 360, 1);
+        const s = gsap.utils.random(60, 85, 1);
+        const l = gsap.utils.random(80, 90, 1);
+        return `hsl(${h}, ${s}%, ${l}%)`;
+    };
+
     let navElement;
     let expanded = $state(false);
     let bubbled = $state(false);
@@ -37,7 +44,7 @@
                 height: window.innerHeight,
                 minHeight: window.innerHeight,
                 maxHeight: window.innerHeight,
-                duration: 0.9,
+                duration: 0.8,
                 ease: 'power3.inOut',
                 onComplete: animateLetters
             })
@@ -53,18 +60,23 @@
 
         if (!letters.length || !bubbles.length) return;
 
-        const bubbleSize = getComputedStyle(bubbles[0]).width;
+        const bubbleSize = getComputedStyle(bubbles[20]).width;
 
         tweens.push(
             gsap.fromTo(
                 bubbles,
-                { width: 0, height: 0, opacity: 0 },
+                {
+                    width: 0,
+                    height: 0,
+                    opacity: 0,
+                    backgroundColor: 'white'
+                },
                 {
                     width: bubbleSize,
                     height: bubbleSize,
                     opacity: 1,
-                    duration: 0.35,
-                    stagger: 0.035,
+                    backgroundColor: () => randomPastel(),
+                    duration: 0.50,
                     ease: 'back.out(1.8)',
                     onComplete: () => {
                         tweens.push(
@@ -77,7 +89,7 @@
                                 x: () => gsap.utils.random(-100, 100),
                                 rotation: () => gsap.utils.random(-40, 40),
                                 opacity: 0,
-                                duration: () => gsap.utils.random(4, 7),
+                                duration: () => gsap.utils.random(2, 7),
                                 stagger: { each: 0.12, from: 'random' },
                                 ease: 'none'
                             })
