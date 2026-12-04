@@ -9,6 +9,8 @@
   let buttonAnimation;
   let detailAnimation;
   let pictureAnimation;
+  let detailItemAnimation;
+  let gradientAnimation;
   let title;
   let checkbox;
   let detailSection;
@@ -20,26 +22,30 @@
   let detailPicture;
 
   onMount(() => {
-    titleAnimation = gsap.to(title, {
-      y: 20,
-      rotation: 10,
+    titleAnimation = gsap.to([title, status], {
+      y: "random(-20, 20)",
+      rotation: "random(-10, 10)",
       duration: 2,
       repeat: -1,
       yoyo: true,
-      ease: "sine.inOut",
+      ease: "elastic(1, 0.3)",
       paused: true,
       repeatRefresh: true,
     });
 
     buttonAnimation = gsap.to([loanbutton, damagebutton, changebutton], {
       scale: "random(0.8, 1.5)",
+      rotation: "random(-25, 25)",
+
       duration: 1,
       repeat: -1,
       yoyo: true,
       stagger: 0.3,
-      ease: "sine.inOut",
+      ease: "elastic(1, 0.3)",
       paused: true,
       repeatRefresh: true,
+      x: "random(-300, 300)",
+      y: "random(-150, 150)",
     });
 
     detailAnimation = gsap.to(detailSection, {
@@ -47,20 +53,27 @@
       duration: 0.7,
       repeat: -1,
       yoyo: true,
-      ease: "sine.inOut",
+      ease: "elastic(3, 0.3)",
       paused: true,
       repeatRefresh: true,
     });
 
     pictureAnimation = gsap.to(detailPicture, {
       rotation: "random(-25, 25)",
-      scale: "random(.9, 1.3)",
+      scale: "random(.6, 1.2)",
       duration: 1,
       repeat: -1,
       yoyo: true,
-      ease: "sine.inOut",
+      x: "random(-300, 300)",
+      ease: "elastic(1, 0.3)",
       paused: true,
       repeatRefresh: true,
+      skewX: "random(-100, 100)",
+      skewY: "random(-100, 100)",
+      cornerTopLeftShape: "random([scoop , notch])",
+      cornerTopRightShape: "random([scoop , notch])",
+      cornerBottomLeftShape: "random([scoop , notch])",
+      cornerBottomRightShape: "random([scoop , notch])",
 
       borderTopLeftRadius: "random(0, 200)",
       borderTopRightRadius: "random(0, 200)",
@@ -68,13 +81,62 @@
       borderBottomRightRadius: "random(0, 200)",
     });
 
+    gradientAnimation = gsap.to(document.body, {
+      backgroundPosition: "100% 100%",
+      duration: 1,
+      repeat: -1,
+      yoyo: true,
+      ease: "none",
+      paused: true,
+      "--color-1": "#ff6ec4",
+      "--color-2": "#7873f5",
+      "--color-3": "random([#00ffff, #ffff00, #4ade80])",
+    });
+
     return () => {
       titleAnimation.kill();
       buttonAnimation.kill();
       detailAnimation.kill();
       pictureAnimation.kill();
+      gradientAnimation.kill();
+      detailItemAnimation?.kill();
     };
   });
+
+  function startDetailItems() {
+    const items = detailSection.querySelectorAll(".detail-item");
+
+    detailItemAnimation?.kill();
+    detailItemAnimation = gsap.context(() => {
+      items.forEach((item) => {
+        gsap.to(item, {
+          scale: "random(0.8, 2)",
+          x: "random(-300, 300)",
+          y: "random(-150, 150)",
+          duration: "random(0.6, 1.4)",
+          delay: "random(0, 0.5)",
+          repeat: -1,
+          yoyo: true,
+          ease: "elastic(1, 0.3)",
+          repeatRefresh: true,
+        });
+      });
+    }, detailSection);
+  }
+
+  function stopDetailItems() {
+    const items = detailSection.querySelectorAll(".detail-item");
+
+    detailItemAnimation?.kill();
+    detailItemAnimation = gsap.to(items, {
+      scale: 1,
+      x: 0,
+      y: 0,
+      duration: 0.5,
+      ease: "elastic(2, 0.4)",
+      overwrite: true,
+    });
+  }
 
   function toggle() {
     const method = checkbox.checked ? "play" : "reverse";
@@ -83,6 +145,13 @@
     buttonAnimation[method]();
     detailAnimation[method]();
     pictureAnimation[method]();
+    gradientAnimation[method]();
+
+    if (checkbox.checked) {
+      startDetailItems();
+    } else {
+      stopDetailItems();
+    }
   }
 </script>
 
@@ -104,8 +173,8 @@
     {#if instrument.status === "Uitgeleend"}
       <dl>
         <div>
-          <dt>Uitgeleend sinds:</dt>
-          <dd>
+          <dt class="detail-item">Uitgeleend sinds:</dt>
+          <dd class="detail-item">
             {new Date(instrument.rented_from).toLocaleDateString("nl-NL", {
               day: "2-digit",
               month: "short",
@@ -114,8 +183,8 @@
           </dd>
         </div>
         <div>
-          <dt>Uitgeleend door:</dt>
-          <dd>
+          <dt class="detail-item">Uitgeleend door:</dt>
+          <dd class="detail-item">
             {instrument.student_name ?? "Niet bekend"}
           </dd>
         </div>
@@ -123,14 +192,14 @@
     {/if}
     <dl>
       <div>
-        <dt>Bergplaats:</dt>
-        <dd>
+        <dt class="detail-item">Bergplaats:</dt>
+        <dd class="detail-item">
           {instrument.storage_room ?? "Niet bekend"}
         </dd>
       </div>
       <div>
-        <dt>Eigendom:</dt>
-        <dd>
+        <dt class="detail-item">Eigendom:</dt>
+        <dd class="detail-item">
           {instrument.property ?? "Niet bekend"}
         </dd>
       </div>
@@ -171,20 +240,20 @@
 
     <dl>
       <div>
-        <dt>Type instrument:</dt>
-        <dd>
+        <dt class="detail-item">Type instrument:</dt>
+        <dd class="detail-item">
           {instrument.instrument ?? "Niet bekend"}
         </dd>
       </div>
       <div>
-        <dt>Serie nummer:</dt>
-        <dd>
+        <dt class="detail-item">Serie nummer:</dt>
+        <dd class="detail-item">
           {instrument.serial_number ?? "Niet bekend"}
         </dd>
       </div>
       <div>
-        <dt>Merk:</dt>
-        <dd>
+        <dt class="detail-item">Merk:</dt>
+        <dd class="detail-item">
           {instrument.brand ?? "Niet bekend"}
         </dd>
       </div>
@@ -203,6 +272,15 @@
 </div>
 
 <style>
+  :global(body) {
+    --color-1: #fff;
+    --color-2: #fff;
+    --color-3: #fff;
+
+    background: repeating-conic-gradient(var(--color-1), var(--color-2), 30deg);
+    background-size: 100% 100%;
+    background-position: 100% 100%;
+  }
   h1 {
     margin: 0 var(--space-xs);
     @container (min-width: 660px) {
