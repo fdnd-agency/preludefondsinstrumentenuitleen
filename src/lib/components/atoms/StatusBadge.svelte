@@ -1,7 +1,7 @@
 <script>
-  import checkIcon from "$lib/assets/check-circle.svg";
-  import notDisturbIcon from "$lib/assets/do_not_disturb_on.svg";
-  import alertIcon from "$lib/assets/alert-triangle.svg";
+  import checkIcon from "$lib/assets/icons/check-circle.svg";
+  import notDisturbIcon from "$lib/assets/icons/do_not_disturb_on.svg";
+  import alertIcon from "$lib/assets/icons/alert-triangle.svg";
 
   let { status } = $props();
 
