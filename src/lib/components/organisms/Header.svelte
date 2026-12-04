@@ -4,16 +4,8 @@
     import { gsap } from 'gsap';
 
     const navLinks = [
-        {
-            href: '/home',
-            label: 'Home',
-            characters: Array.from('Home')
-        },
-        {
-            href: '/',
-            label: 'Instrumenten',
-            characters: Array.from('Instrumenten')
-        }
+        { href: '/home', label: 'Home', characters: Array.from('Home') },
+        { href: '/', label: 'Instrumenten', characters: Array.from('Instrumenten') }
     ];
 
     const centerCharacters = Array.from('cool kunst en cultuur');
@@ -24,9 +16,7 @@
     const tweens = [];
 
     onMount(() => {
-        return () => {
-            tweens.forEach((tween) => tween.kill());
-        };
+        return () => tweens.forEach((tween) => tween.kill());
     });
 
     function expandHeader() {
@@ -58,8 +48,8 @@
         bubbled = true;
         await tick();
 
-        const letters = navElement.querySelectorAll('.float-letter');
-        const bubbles = navElement.querySelectorAll('.bubble-bg');
+        const letters = navElement.querySelectorAll('.letter');
+        const bubbles = navElement.querySelectorAll('.bubbleBg');
 
         if (!letters.length || !bubbles.length) return;
 
@@ -104,10 +94,7 @@
 
         gsap.killTweensOf(navElement);
 
-        const animatedElements = navElement.querySelectorAll(
-            '.float-letter, .bubble-bg'
-        );
-
+        const animatedElements = navElement.querySelectorAll('.letter, .bubbleBg');
         gsap.killTweensOf(animatedElements);
         gsap.set(animatedElements, { clearProps: 'all' });
         gsap.set(navElement, { clearProps: 'all' });
@@ -117,61 +104,49 @@
     }
 </script>
 
-<nav bind:this={navElement} class:expanded>
-    <div class="nav-inner">
-        <a class="logo-link" href="/">
+<nav bind:this={navElement} class:expanded class:bubbled>
+    <div>
+        <a href="/">
             <img src={logo} alt="Logo cool" />
         </a>
 
         {#each navLinks as link (link.href)}
-            <a class="nav-link" href={link.href}>
-                <span class="letter-run">
-                    {#each link.characters as character, index (index)}
-                        {#if character === ' '}
-                            <span class="letter-space">&nbsp;</span>
-                        {:else}
-                            <span class="float-letter" class:is-bubble={bubbled}>
-                                <span class="bubble-bg"></span>
-                                <span class="glyph">{character}</span>
-                            </span>
-                        {/if}
-                    {/each}
-                </span>
+            <a href={link.href}>
+                {#each link.characters as character, index (index)}
+                    {#if character === ' '}
+                        {' '}
+                    {:else}
+                        <span class="letter">
+                            <span class="bubbleBg"></span>
+                            <span>{character}</span>
+                        </span>
+                    {/if}
+                {/each}
             </a>
         {/each}
     </div>
 
-    {#if !expanded}
-        <button
-            class="header-control"
-            type="button"
-            onclick={expandHeader}
-        >
-            Expand
-        </button>
-    {:else}
-        <button
-            class="header-control"
-            type="button"
-            onclick={minimiseHeader}
-        >
+    {#if expanded}
+        <button type="button" onclick={minimiseHeader}>
             Minimise
         </button>
 
-        <h1 class="center-title">
-            <span class="letter-run">
-                {#each centerCharacters as character, index (index)}
-                    {#if character === ' '}
-                        <span class="letter-space">&nbsp;</span>
-                    {:else}
-                        <span class="float-letter" class:is-bubble={bubbled}>
-                            <span class="bubble-bg"></span>
-                            <span class="glyph">{character}</span>
-                        </span>
-                    {/if}
-                {/each}
-            </span>
+        <h1>
+            {#each centerCharacters as character, index (index)}
+                {#if character === ' '}
+                    {' '}
+                {:else}
+                    <span class="letter">
+                        <span class="bubbleBg"></span>
+                        <span>{character}</span>
+                    </span>
+                {/if}
+            {/each}
         </h1>
+    {:else}
+        <button type="button" onclick={expandHeader}>
+            Expand
+        </button>
     {/if}
 </nav>
 
@@ -187,7 +162,7 @@
         filter: drop-shadow(0 3px 1px var(--neutral-light-grey));
     }
 
-    .nav-inner {
+    nav > div {
         width: 100%;
         min-height: var(--space-3xl);
         margin-inline: auto;
@@ -201,22 +176,22 @@
         font-weight: var(--font-weight-bold);
     }
 
-    .nav-inner a {
+    nav > div > a {
         color: var(--primary-darkest);
         text-decoration: none;
     }
 
-    .nav-inner a:hover,
-    .nav-inner a:focus-visible {
+    nav > div > a:hover,
+    nav > div > a:focus-visible {
         text-decoration: underline;
     }
 
-    .logo-link img {
+    nav > div > a:first-child img {
         max-height: var(--space-3xl);
         padding: var(--space-xs) var(--space-2xl) var(--space-xs) var(--space-xs);
     }
 
-    .header-control {
+    nav > button {
         position: absolute;
         top: var(--space-xs);
         right: var(--space-xs);
@@ -230,15 +205,11 @@
         cursor: pointer;
     }
 
-    .expanded {
+    nav.expanded {
         margin: 0;
     }
 
-    .expanded .logo-link {
-        display: none;
-    }
-
-    .expanded .nav-inner {
+    nav.expanded > div {
         position: absolute;
         inset: 0;
         width: 100%;
@@ -254,22 +225,38 @@
         gap: 2rem;
     }
 
-    .expanded .nav-link {
+    nav.expanded > div > a:first-child {
+        display: none;
+    }
+
+    nav.expanded > div > a:not(:first-child) {
         font-size: clamp(1.5rem, 4vw, 3rem);
     }
 
-    .letter-run {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+    nav.expanded .letter {
+        margin-inline: 0.2em;
     }
 
-    .float-letter {
+    nav > h1 {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 2;
+        width: min(90vw, 1000px);
+        margin: 0;
+        transform: translate(-50%, -50%);
+        font-family: var(--font-primary);
+        font-size: clamp(2rem, 7vw, 6rem);
+        text-align: center;
+        pointer-events: none;
+    }
+
+    .letter {
         position: relative;
         display: inline-block;
     }
 
-    .bubble-bg {
+    .bubbleBg {
         position: absolute;
         top: 50%;
         left: 50%;
@@ -283,43 +270,20 @@
         pointer-events: none;
     }
 
-    .is-bubble .bubble-bg {
-        width: clamp(2.75rem, 6vw, 4rem);
-        height: clamp(2.75rem, 6vw, 4rem);
+    nav.bubbled .bubbleBg {
+        width: 1.5em;
+        height: 1.5em;
         opacity: 1;
     }
 
-    .glyph {
+    nav.bubbled .letter > span:last-child {
         position: relative;
         z-index: 1;
-    }
-
-    .is-bubble .glyph {
         color: #25284d;
     }
 
-    .letter-space {
-        width: 0.4em;
-    }
-
-    .center-title {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        z-index: 2;
-        width: min(90vw, 1000px);
-        margin: 0;
-        display: flex;
-        justify-content: center;
-        transform: translate(-50%, -50%);
-        font-family: var(--font-primary);
-        font-size: clamp(2rem, 7vw, 6rem);
-        text-align: center;
-        pointer-events: none;
-    }
-
     @media (min-width: 660px) {
-        .nav-inner {
+        nav > div {
             max-width: clamp(550px, 95%, 1200px);
         }
     }
