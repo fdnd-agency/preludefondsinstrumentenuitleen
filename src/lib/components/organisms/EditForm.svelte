@@ -2,12 +2,11 @@
     import InputText from "../atoms/InputText.svelte";
     import InputTextArea from "../atoms/InputTextArea.svelte";
     import InputSelect from "../atoms/InputSelect.svelte";
-    let { instrument, instruments } = $props();
+    import { enhance } from "$app/forms";
+    let { instrument, instruments, form } = $props();
 </script>
 
-
-
-<form method="post" action="?/edit">
+<form method="post" action="?/edit" use:enhance>
     <input type="hidden" name="id" value={instrument.id} />
 
     <InputText
@@ -15,12 +14,13 @@
         label="Naam instrument"
         placeholder="Naam instrument"
         value={instrument.name}
+        error={form}
         required
     />
 
     <InputSelect
         name="instrument"
-        label="Type"
+        label="Type instrument"
         options={instruments}
         value={instrument.instrument}
         defaultValue="Kies een soort instrument"
@@ -32,6 +32,7 @@
         label="Eigendom"
         placeholder="Van wie is het instrument?"
         value={instrument.property}
+        required
     />
 
     <InputText
@@ -41,14 +42,23 @@
         value={instrument.storage_room}
         required
     />
+
     <InputText
         name="brand"
         label="Merk instrument"
         placeholder="merk van het instrument"
         value={instrument.brand}
     />
+
+    <InputText
+        name="serial_number"
+        label="Serienummer"
+        placeholder="Serienummer van het instrument"
+        value={instrument.brand}
+    />
+
     <InputTextArea
-        name="details"
+        name="Details"
         label="details"
         placeholder="details over het instrument"
         value={instrument.details}

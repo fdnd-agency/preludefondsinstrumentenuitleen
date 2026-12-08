@@ -1,8 +1,8 @@
 <script>
     import EditForm from "$lib/components/organisms/EditForm.svelte";
-    let { data } = $props();
+    let { data, form } = $props();
     let instrument = $derived(data.instrument);
-    let instruments = $derived(data.instruments)
+    let instruments = $derived(data.instruments);
     let title = `edit ${instrument.name}`;
 </script>
 
@@ -12,7 +12,7 @@
 
 <section>
     <h1>{instrument.name} aanpassen</h1>
-    <EditForm {instrument} {instruments} />
+    <EditForm {instrument} {instruments} {form}/>
 </section>
 
 <style>

@@ -1,3 +1,6 @@
+import { json } from "@sveltejs/kit";
+import { fail, redirect } from "@sveltejs/kit";
+
 export async function load({ fetch, params, url }) {
     const res = await fetch(
         `https://fdnd-agency.directus.app/items/preludefonds_instruments?filter[key][_eq]=${params.instrumentKey}`
@@ -30,4 +33,85 @@ async function getInstrumentTypes(fetch) {
                 })
         )
     ].sort();
+}
+
+function makeKey(name) {
+    return name
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+}
+
+export const actions = {
+    edit: async ({ request, params }) => {
+        const formData = await request.formData();
+
+        const id = formData.get("id")
+        const name = formData.get("name")
+
+        const fields = {
+            name,
+            instrument: formData.get("instrument"),
+            property: formData.get("property"),
+            storage_room: formData.get("storage_room"),
+            brand: formData.get("brand"),
+            serial_number: formData.get("serial_number"),
+            details: formData.get("details"),
+        };
+
+        // check of de strings values hebben
+        const data = Object.fromEntries(
+            Object.entries(fields)
+                .filter(([_, value]) => value !== null)
+                .map(([key, value]) => [
+                    key,
+                    value.toString().trim() === "" ? null : value.toString().trim(),
+                ])
+        );
+
+        // check if another instrument already uses this key
+        if (data.name) {
+            data.key = makeKey(data.name);
+
+            const checkResponse = await fetch(
+                `https://fdnd-agency.directus.app/items/preludefonds_instruments` +
+                `?filter[key][_eq]=${encodeURIComponent(data.key)}` +
+                `&filter[id][_neq]=${id}` +
+                `&fields=id&limit=1`
+            );
+
+            if (checkResponse.ok) {
+                const { data: existing } = await checkResponse.json();
+
+                if (existing.length > 0) {
+                    return fail(400, {
+                        error: `Een instrument met de naam ${data.name} bestaat al!`,
+                        field: "name",
+                        values: fields,
+                    });
+                }
+            }
+        }
+
+        const response = await fetch(
+            `https://fdnd-agency.directus.app/items/preludefonds_instruments/${id}`,
+            {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data),
+            }
+        );
+        if (!response.ok) {
+            const error = await response.json();
+            console.error(error);
+        }
+
+        redirect(303, `/details/${data.key}?success=edit`);
+    }
+
 }
