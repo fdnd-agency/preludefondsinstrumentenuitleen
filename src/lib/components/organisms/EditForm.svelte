@@ -5,6 +5,8 @@
     let { instrument, instruments } = $props();
 </script>
 
+
+
 <form method="post" action="?/edit">
     <input type="hidden" name="id" value={instrument.id} />
 
@@ -21,6 +23,7 @@
         label="Type"
         options={instruments}
         value={instrument.instrument}
+        defaultValue="Kies een soort instrument"
         required
     />
 

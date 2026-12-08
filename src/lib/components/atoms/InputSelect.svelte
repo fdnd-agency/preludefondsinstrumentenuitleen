@@ -4,42 +4,65 @@
     label,
     value,
     options = [],
-    required = false
+    required,
+    disabled,
+    defaultValue
   } = $props();
 </script>
 
 <label>
-  {label}
-  <select {name} {required}>
+  {label}{#if required}<span>* </span>{/if}
+  <select {name} {required} {disabled}>
+    <option value="">--{defaultValue ?? "Kies een optie"}--</option>
     {#each options as option}
-      <option value={option}>{option}</option>
+      {#if option == value}
+        <option value={option} selected>{option}</option>
+      {:else}
+        <option value={option}>{option}</option>
+      {/if}
     {/each}
   </select>
 </label>
 
-
 <style>
-    label {
-        display: grid;
-        grid-template-columns: min-content 1fr;
-        font-weight: var(--font-weight-bold);
-        font-size: var(--font-size-body-lg);
-        text-wrap: nowrap;
+  label {
+    display: grid;
+    grid-template-columns: min-content 1fr;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-body-lg);
+    text-wrap: nowrap;
 
-        select {
-            font-size: var(--font-size-body-lg);
-            padding: var(--space-md);
-            border: solid var(--space-3xs) var(--primary-neutral);
-            border-radius: var(--space-md);
-            grid-column: 1/-1;
-            background-color: var(--neutral-white);
-            @media (prefers-reduced-motion: no-preference) {
-                transition: ease-in-out 0.3s;
-            }
-            &:focus {
-                outline-offset: calc(var(--space-xs) * -1);
-                outline: var(--space-3xs) solid var(--primary-neutral);
-            }
-        }
+    &:has(select:user-invalid) span::after {
+      color: var(--caution-neutral);
+      content: " Dit veld is verplicht";
+      font-size: var(--font-size-body-md);
+      line-height: var(--line-height-body);
+      font-weight: var(--font-weight-regular);
     }
+
+    select {
+      font-size: var(--font-size-body-lg);
+      padding: var(--space-md);
+      border: solid var(--space-3xs) var(--primary-neutral);
+      border-radius: var(--space-md);
+      grid-column: 1/-1;
+      background-color: var(--neutral-white);
+      @media (prefers-reduced-motion: no-preference) {
+        transition: ease-in-out 0.3s;
+      }
+      &:hover{
+        cursor: pointer;
+      }
+      &:focus {
+        outline-offset: calc(var(--space-xs) * -1);
+        outline: var(--space-3xs) solid var(--primary-neutral);
+      }
+      &:user-invalid {
+        border-color: var(--caution-neutral);
+      }
+      &:user-valid {
+        border-color: var(--positive-neutral);
+      }
+    }
+  }
 </style>

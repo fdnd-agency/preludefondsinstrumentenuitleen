@@ -12,7 +12,7 @@
 
 <section>
     <h1>{instrument.name} aanpassen</h1>
-    <EditForm {instrument} />
+    <EditForm {instrument} {instruments} />
 </section>
 
 <style>
