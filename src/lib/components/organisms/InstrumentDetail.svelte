@@ -81,7 +81,7 @@
       </div>
     </dl>
 
-    <a href="#" class="button secondary">Aanpassen</a>
+    <a href="/edit/{instrument.key}" class="button secondary">Aanpassen</a>
 
     <Picture
       src={instrument.photo.id}
