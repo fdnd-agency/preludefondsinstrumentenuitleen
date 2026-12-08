@@ -46,7 +46,7 @@
     <InputText
         name="brand"
         label="Merk instrument"
-        placeholder="merk van het instrument"
+        placeholder="Merk van het instrument"
         value={instrument.brand}
     />
 
@@ -59,12 +59,12 @@
 
     <InputTextArea
         name="Details"
-        label="details"
-        placeholder="details over het instrument"
+        label="Details"
+        placeholder="Details over het instrument"
         value={instrument.details}
     />
 
-    <!-- TBA new photo for the instrument -->
+    <!-- TBA Foto input voor instrumenten -->
 
     <button type="submit" class="primary button">aanpassen</button>
 </form>

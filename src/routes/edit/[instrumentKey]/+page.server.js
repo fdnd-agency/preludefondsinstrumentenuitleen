@@ -72,7 +72,7 @@ export const actions = {
                 ])
         );
 
-        // check if another instrument already uses this key
+        // check of er al een isntrument is met de key
         if (data.name) {
             data.key = makeKey(data.name);
 
@@ -111,6 +111,8 @@ export const actions = {
             console.error(error);
         }
 
+        // hier komt de log functie
+        
         redirect(303, `/details/${data.key}?success=edit`);
     }
 
