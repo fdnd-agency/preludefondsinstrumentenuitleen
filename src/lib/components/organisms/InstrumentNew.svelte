@@ -1,6 +1,6 @@
 <script>
     import InputText from "$lib/components/atoms/InputText.svelte";
-    import InputSelect from "$lib/components/molecules/InputSelect.svelte";
+    import InputSelect from "$lib/components/atoms/InputSelect.svelte";
 
     let { data } = $props();
 </script>

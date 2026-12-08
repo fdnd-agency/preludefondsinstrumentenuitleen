@@ -2,6 +2,7 @@
   let {
     name,
     label,
+    value,
     options = [],
     required = false
   } = $props();
