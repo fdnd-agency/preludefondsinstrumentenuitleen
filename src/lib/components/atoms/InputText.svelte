@@ -47,6 +47,7 @@
             font-size: var(--font-size-body-md);
             line-height: var(--line-height-body);
             font-weight: var(--font-weight-regular);
+            text-wrap: wrap;
         }
 
         input {
