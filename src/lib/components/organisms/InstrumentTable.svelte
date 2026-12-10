@@ -52,7 +52,11 @@
     }
 
     tr {
+      position: relative;
       border: 10px var(--primary-lighter);
+    }
+    tr:has(a:hover) {
+      background-color: var(--primary-lightest);
     }
 
     th:first-of-type {
@@ -90,6 +94,7 @@
       }
     }
   }
+
   a {
     text-decoration: none;
     color: var(--neutral-darkest);
