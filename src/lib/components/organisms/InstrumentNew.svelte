@@ -38,7 +38,7 @@
         name="property"
         label="Eigendom van"
         placeholder="Cool of extern"
-        value="Cool"
+        inputValue="Cool"
     />
 
     <button type="submit" class="primary button">

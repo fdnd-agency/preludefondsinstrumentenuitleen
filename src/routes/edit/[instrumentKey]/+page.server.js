@@ -89,6 +89,7 @@ export const actions = {
                 if (existing.length > 0) {
                     return fail(400, {
                         error: `Een instrument met de naam ${data.name} bestaat al!`,
+                        value: data.name,
                         field: "name",
                         values: fields,
                     });

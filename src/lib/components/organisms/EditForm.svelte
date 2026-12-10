@@ -13,7 +13,7 @@
         name="name"
         label="Naam instrument"
         placeholder="Naam instrument"
-        value={instrument.name}
+        inputValue={instrument.name}
         error={form}
         required
     />
@@ -22,7 +22,7 @@
         name="instrument"
         label="Type instrument"
         options={instruments}
-        value={instrument.instrument}
+        inputValue={instrument.instrument}
         defaultValue="Kies een soort instrument"
         required
     />
@@ -31,7 +31,7 @@
         name="property"
         label="Eigendom"
         placeholder="Van wie is het instrument?"
-        value={instrument.property}
+        inputValue={instrument.property}
         required
     />
 
@@ -39,7 +39,7 @@
         name="storage_room"
         label="Bergplaats"
         placeholder="Waar is het opgeslagen?"
-        value={instrument.storage_room}
+        inputValue={instrument.storage_room}
         required
     />
 
@@ -47,21 +47,21 @@
         name="brand"
         label="Merk instrument"
         placeholder="Merk van het instrument"
-        value={instrument.brand}
+        inputValue={instrument.brand}
     />
 
     <InputText
         name="serial_number"
         label="Serienummer"
         placeholder="Serienummer van het instrument"
-        value={instrument.brand}
+        inputValue={instrument.brand}
     />
 
     <InputTextArea
         name="Details"
         label="Details"
         placeholder="Details over het instrument"
-        value={instrument.details}
+        inputValue={instrument.details}
     />
 
     <!-- TBA Foto input voor instrumenten -->

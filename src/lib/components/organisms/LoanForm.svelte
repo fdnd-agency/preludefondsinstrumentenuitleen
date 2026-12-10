@@ -17,7 +17,7 @@
         name="involved_party"
         label="Student"
         placeholder="Naam student"
-        value={instrument.student_name}
+        inputValue={instrument.student_name}
         readonly={!!instrument.student_name}
         required
     />

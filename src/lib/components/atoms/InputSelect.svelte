@@ -2,7 +2,7 @@
   let {
     name,
     label,
-    value,
+    inputValue,
     options = [],
     required,
     disabled,
@@ -13,12 +13,12 @@
 <label>
   {label}{#if required}<span>* </span>{/if}
   <select {name} {required} {disabled}>
-    <option value="">--{defaultValue ?? "Kies een optie"}--</option>
+    <option inputValue="">--{defaultValue ?? "Kies een optie"}--</option>
     {#each options as option}
-      {#if option == value}
-        <option value={option} selected>{option}</option>
+      {#if option == inputValue}
+        <option inputValue={option} selected>{option}</option>
       {:else}
-        <option value={option}>{option}</option>
+        <option inputValue={option}>{option}</option>
       {/if}
     {/each}
   </select>

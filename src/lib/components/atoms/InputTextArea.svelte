@@ -1,11 +1,11 @@
 <script>
-    let { name, label, placeholder, required, value, readonly, disabled } = $props();
+    let { name, label, placeholder, required, inputValue, readonly, disabled } = $props();
 </script>
 
 <label>
     {label}
     {#if required}<span>* </span>{/if}
-    <textarea {name} {placeholder} {required} {value} {readonly} {disabled}></textarea>
+    <textarea {name} {placeholder} {required} {inputValue} {readonly} {disabled}></textarea>
 </label>
 
 <style>

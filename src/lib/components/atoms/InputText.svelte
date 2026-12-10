@@ -4,25 +4,28 @@
         label,
         placeholder,
         required,
-        value,
+        inputValue,
         readonly,
         disabled,
         error,
     } = $props();
+      let inputText = $state('');
 </script>
 
 <label>
     {label}
     {#if required}<span class="required">* </span>{/if}
-    {#if error?.field == name}<span class="error"> {error.error}</span>{/if}
-    <input
+    {#if error?.field == name}<span class="error">{error.error}</span>
+    {/if}
+    <input bind:value={inputText}
         type="text"
         {name}
         {placeholder}
         {required}
-        {value}
+        {inputValue}
         {readonly}
         {disabled}
+        data-error={inputText === error?.value ? "true" : "false"}
     />
 </label>
 
@@ -49,6 +52,9 @@
             font-weight: var(--font-weight-regular);
             text-wrap: wrap;
         }
+        &:has(.error) input[data-error="true"] {
+            border-color: var(--caution-neutral);
+        }
 
         input {
             font-size: var(--font-size-body-lg);
@@ -56,6 +62,7 @@
             border: solid var(--space-3xs) var(--primary-neutral);
             border-radius: var(--space-md);
             grid-column: 1/-1;
+
             @media (prefers-reduced-motion: no-preference) {
                 transition: ease-in-out 0.3s;
             }
