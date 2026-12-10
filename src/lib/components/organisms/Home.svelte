@@ -1,18 +1,4 @@
-<div class="overview">
-		<div class="available">
-			<span>??</span> beschikbaar
-		</div>
-
-		<div class="loaned">
-			<span>??</span> uitgeleend
-		</div>
-
-		<div class="repairs">
-			<span>??</span> in reparatie
-		</div>
-	</div>
-
-	<div class="lists">
+<div class="lists">
 		<section class="preview">
 			<h3>Instrumenten lijst preview</h3>
 			<p>Instrumenten lijst word ingeladen</p>
@@ -33,31 +19,6 @@
 </div>
 
 <style>
-	.overview {
-		display: flex;
-		justify-content: center;
-		gap: var(--space-md);
-		margin-bottom: var(--space-xl);
-	}
-
-	.overview div {
-		padding: var(--space-md) var(--space-lg);
-		border-radius: 0.5em;
-		text-align: center;
-	}
-
-	.available {
-		background-color: var(--positive-lighter);
-	}
-
-	.loaned {
-		background-color: var(--caution-lighter);
-	}
-
-	.repairs {
-		background-color: var(--tertiary-lighter)
-	}
-
 	.lists {
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
