@@ -59,3 +59,65 @@
     />
   </form>
 </div>
+
+<style>
+  h1,
+  p {
+    margin: 10px;
+  }
+  div {
+    display: flex;
+    justify-content: end;
+    align-items: end;
+  }
+
+  form {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin: var(--space-sm);
+    padding: var(--space-sm) var(--space-sm);
+    width: 395px;
+    margin-right: var(--space-xl);
+    border: 1px solid var(--primary-neutral);
+    border-radius: var(--space-md);
+    background: color-mix(in hsl, var(--primary-lightest) 40%, transparent);
+
+    input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      font: inherit;
+    }
+
+    input:valid {
+      border-radius: var(--space-sm);
+      padding: var(--space-2xs) var(--space-2xs) var(--space-2xs)
+        var(--space-xs);
+
+      background-color: color-mix(
+        in hsl,
+        var(--primary-lightest) 35%,
+        transparent
+      );
+    }
+
+    button {
+      display: flex;
+      padding: 0;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    &:focus-within {
+      box-shadow: 0 1px 8px var(--primary-neutral);
+    }
+  }
+  svg {
+    color: var(--primary-darkest);
+    stroke: currentColor;
+    stroke-width: 1.7;
+  }
+</style>
