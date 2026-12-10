@@ -1,6 +1,6 @@
 <script>
     import InputText from "$lib/components/atoms/InputText.svelte";
-    import InputSelect from "$lib/components/molecules/InputSelect.svelte";
+    import InputSelect from "$lib/components/atoms/InputSelect.svelte";
 
     let { data } = $props();
 </script>
@@ -38,7 +38,7 @@
         name="property"
         label="Eigendom van"
         placeholder="Cool of extern"
-        value="Cool"
+        inputValue="Cool"
     />
 
     <button type="submit" class="primary button">
