@@ -1,6 +1,7 @@
 <script>
     import InputText from "$lib/components/atoms/InputText.svelte";
     import InputTextArea from "$lib/components/atoms/InputTextArea.svelte";
+    import HorrorButton from "../atoms/HorrorButton.svelte";
     let { instrument } = $props();
 </script>
 
@@ -19,7 +20,7 @@
         placeholder="Naam student"
         required
     />
-    
+
     <InputTextArea
         name="note"
         label="Omschrijf de schade"
@@ -27,7 +28,7 @@
         required
     />
     <!-- Image upload tba -->
-    <button type="submit" class="primary button">Schade melden</button>
+    <HorrorButton />
 </form>
 
 <style>
