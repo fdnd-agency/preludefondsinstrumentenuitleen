@@ -4,12 +4,16 @@
         label,
         placeholder,
         required,
-        inputValue,
+        inputValue = "",
         readonly,
         disabled,
         error,
     } = $props();
-      let inputText = $state('');
+    let inputText = $state("");
+    $effect(() => {
+        inputText = inputValue;
+    });
+    let hasError = $derived(inputText === error?.value ? "true" : "false");
 </script>
 
 <label>
@@ -17,15 +21,15 @@
     {#if required}<span class="required">* </span>{/if}
     {#if error?.field == name}<span class="error">{error.error}</span>
     {/if}
-    <input bind:value={inputText}
+    <input
+        bind:value={inputText}
         type="text"
         {name}
         {placeholder}
         {required}
-        {inputValue}
         {readonly}
         {disabled}
-        data-error={inputText === error?.value ? "true" : "false"}
+        data-error={hasError}
     />
 </label>
 
