@@ -1,25 +1,25 @@
-<div class="lists">
-		<section class="preview">
+<section>
+		<div class="preview">
 			<h3>Instrumenten lijst preview</h3>
 			<p>Instrumenten lijst word ingeladen</p>
             <a href="/">Bekijk alles</a>
-		</section>
+		</div>
 
-		<section class="damage">
+		<div class="damage">
 			<h3>Schade lijst</h3>
 			<p>Schade lijst word ingeladen</p>
             <a href="">Bekijk alles</a>
-		</section>
+		</div>
 
-		<section class="actions">
+		<div class="actions">
 			<h3>Actie lijst</h3>
 			<p>Actie lijst word ingeladen</p>
             <a href="">Bekijk alles</a>
-		</section>
-</div>
+		</div>
+	</section>
 
 <style>
-	.lists {
+	section {
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
 		gap: var(--space-lg);
