@@ -18,7 +18,10 @@
 
 <label>
     {label}
-    {#if required}<span class="required">* </span>{/if}
+    {#if required}
+        <span class="required" aria-hidden="true">* </span>
+        <span class="sr-only">Dit veld is verplicht</span>
+    {/if}
     {#if error?.field == name}<span class="error">{error.error}</span>
     {/if}
     <input

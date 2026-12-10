@@ -6,19 +6,23 @@
     options = [],
     required,
     disabled,
-    defaultValue
+    defaultValue,
   } = $props();
 </script>
 
 <label>
-  {label}{#if required}<span>* </span>{/if}
+  {label}
+  {#if required}
+    <span aria-hidden="true">*</span>
+    <span class="sr-only">Dit veld is verplicht</span>
+  {/if}
   <select {name} {required} {disabled}>
     <option inputValue="">--{defaultValue ?? "Kies een optie"}--</option>
     {#each options as option}
       {#if option == inputValue}
-        <option inputValue={option} selected>{option}</option>
+        <option value={option} selected>{option}</option>
       {:else}
-        <option inputValue={option}>{option}</option>
+        <option value={option}>{option}</option>
       {/if}
     {/each}
   </select>
@@ -50,7 +54,7 @@
       @media (prefers-reduced-motion: no-preference) {
         transition: ease-in-out 0.3s;
       }
-      &:hover{
+      &:hover {
         cursor: pointer;
       }
       &:focus {

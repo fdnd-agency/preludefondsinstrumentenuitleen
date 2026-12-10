@@ -1,11 +1,16 @@
 <script>
-    let { name, label, placeholder, required, inputValue, readonly, disabled } = $props();
+    let { name, label, placeholder, required, inputValue, readonly, disabled } =
+        $props();
 </script>
 
 <label>
     {label}
-    {#if required}<span>* </span>{/if}
-    <textarea {name} {placeholder} {required} {inputValue} {readonly} {disabled}></textarea>
+    {#if required}
+        <span aria-hidden="true">*</span>
+        <span class="sr-only">Dit veld is verplicht</span>
+    {/if}
+    <textarea {name} {placeholder} {required} {inputValue} {readonly} {disabled}
+    ></textarea>
 </label>
 
 <style>
