@@ -33,16 +33,15 @@
 
   a {
     position: fixed;
-    z-index: 9999;
     right: 1.5rem;
     bottom: 1.5rem;
-    display: grid;
-    place-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 5.5rem;
     height: 5.5rem;
     border: 5px solid #d6a052;
-    border-radius: 50%;
-    color: #ffe0a0;
+    border-radius: 500px;
     background: radial-gradient(circle, #684522 45%, #24170d 47%);
     box-shadow: 0 0 0 5px #805327, 0 0 28px 8px #b77c3a;
     text-decoration: none;
@@ -52,86 +51,126 @@
     position: absolute;
     top: 0.35rem;
     left: 0.4rem;
-    font-size: 2.8rem;
+    font-size: 3rem;
+    color: #9f8349;
   }
 
   a span:last-child {
     position: relative;
-    font: 700 2.5rem/1 system-ui, sans-serif;
+    font: bold 3rem system-ui, sans-serif;
+    color:#f4b975;
   }
 
   a::before,
   a::after {
     position: absolute;
     top: -1rem;
-    width: 0.7rem;
-    height: 1.3rem;
-    border: 2px solid #eee0c5;
+    width: 1rem;
+    height: 1rem;
+    border: 3px solid #e9d09d;
     border-bottom: 0;
     border-radius: 50% 50% 0 0;
-    content: "";
     opacity: 0;
+    content: "";
   }
 
-  @keyframes spin {
-    to {
-      rotate: 1800deg;
-    }
+@media (prefers-reduced-motion: no-preference) {
+  a::before,
+  a::after {
+    animation: steam 1.5s ease-out infinite;
   }
 
-  @keyframes steam {
-    25% {
-      opacity: 0.8;
-    }
-    to {
-      opacity: 0;
-      transform: translateY(-30px) scale(1.4);
-    }
+  a::before {
+    left: 10%;
   }
 
-  @keyframes wobble {
-    25% {
-      rotate: 7deg;
-      translate: 3px -4px;
-    }
-    50% {
-      rotate: -7deg;
-      translate: -3px 4px;
-    }
-    75% {
-      rotate: 5deg;
-      translate: 2px 2px;
-    }
+  a::after {
+    left: 70%;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    a::before,
-    a::after {
-      animation: steam 1.5s ease-out infinite;
+  a span:first-child {
+    animation: spin 1s linear both;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    a {
+      animation: wobble 1s linear both;
+      animation-timeline: scroll();
+      animation-range: 0% 100%;
     }
 
     a span:first-child {
-      animation: spin 1s linear both;
-    }
-
-    @supports (animation-timeline: scroll(root block)) {
-      a {
-        animation: wobble 1s linear both;
-        animation-timeline: scroll(root block);
-        animation-range: 0% 100%;
-      }
-
-      a span:first-child {
-        animation-timeline: scroll(root block);
-        animation-range: 0% 100%;
-      }
-    }
-
-    @supports (animation-delay: random(element-scoped, -1s, 0s)) {
-      a::before,
-      a::after {
-        animation-delay: random(element-scoped, -1s, 0s);
-      }
+      animation-timeline: scroll(root block);
+      animation-range: 0% 100%;
     }
   }
+
+@keyframes spin {
+  to {
+    rotate: 1800deg;
+  }
+}
+
+@keyframes steam {
+  25% {
+    opacity: 0.8;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-40px) scale(1.4);
+  }
+}
+
+@keyframes wobble {
+  25% {
+    rotate: 7deg;
+    translate: 3px -4px;
+  }
+
+  50% {
+    rotate: -7deg;
+    translate: -3px 4px;
+  }
+
+  75% {
+    rotate: 5deg;
+    translate: 2px 2px;
+  }
+}
+
+@supports (rotate: random(-9deg, 1deg)) {
+  @keyframes wobble {
+    25% {
+      rotate: random(-9deg, 1deg);
+      translate:
+        random(-4px, 1px)
+        random(-4px, 1px);
+    }
+
+    50% {
+      rotate: random(-9deg, 1deg);
+      translate:
+        random(-4px, 1px)
+        random(-4px, 1px);
+    }
+
+    75% {
+      rotate: random(-9deg, 1deg);
+      translate:
+        random(-4px, 1px)
+        random(-4px, 1px);
+    }
+  }
+    a::before {
+      animation-delay: random(-1.5s, 0s);
+      animation-duration: random(1.1s, 2.2s);
+    }
+
+    a::after {
+      animation-delay: random(-1.5s, 0s);
+      animation-duration: random(1.1s, 2.2s);
+    }
+  }
+}
 </style>
