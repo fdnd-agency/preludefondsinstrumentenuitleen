@@ -139,27 +139,27 @@
   }
 }
 
-@supports (rotate: random(-9deg, 1deg)) {
+@supports (rotate: random(-9deg, 9deg)) {
   @keyframes wobble {
     25% {
-      rotate: random(-9deg, 1deg);
+      rotate: random(-9deg, 9deg);
       translate:
-        random(-4px, 1px)
-        random(-4px, 1px);
+        random(-8px, 1px)
+        random(-1px, 8px);
     }
 
     50% {
-      rotate: random(-9deg, 1deg);
+      rotate: random(-9deg, 9deg);
       translate:
-        random(-4px, 1px)
-        random(-4px, 1px);
+        random(-4px, 3px)
+        random(-1px, 8px);
     }
 
     75% {
-      rotate: random(-9deg, 1deg);
+      rotate: random(-9deg, 9deg);
       translate:
-        random(-4px, 1px)
-        random(-4px, 1px);
+        random(-2px, 5px)
+        random(-1px, 8px);
     }
   }
     a::before {
