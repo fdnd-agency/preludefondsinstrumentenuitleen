@@ -142,24 +142,24 @@
 @supports (rotate: random(-9deg, 9deg)) {
   @keyframes wobble {
     25% {
-      rotate: random(-9deg, 9deg);
+      rotate: random(-20deg, 9deg);
       translate:
         random(-8px, 1px)
-        random(-1px, 8px);
+        random(-1px, 7px);
     }
 
     50% {
-      rotate: random(-9deg, 9deg);
+      rotate: random(-15deg, 15deg);
       translate:
         random(-4px, 3px)
-        random(-1px, 8px);
+        random(-3px, 8px);
     }
 
     75% {
-      rotate: random(-9deg, 9deg);
+      rotate: random(-10deg, 20deg);
       translate:
         random(-2px, 5px)
-        random(-1px, 8px);
+        random(2px, 10px);
     }
   }
     a::before {
