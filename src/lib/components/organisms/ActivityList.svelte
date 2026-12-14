@@ -3,11 +3,13 @@
     import Uitlenen from "$lib/assets/icons/uitlenen.svg";
     import Schade from "$lib/assets/icons/schade.svg";
     import Onbekend from "$lib/assets/icons/onbekend.svg";
+    import Edit from "$lib/assets/icons/edit.svg";
 
     const icons = {
         innemen: Innemen,
         uitlenen: Uitlenen,
         schade: Schade,
+        edit: Edit,
         onbekend: Onbekend,
     };
 
@@ -42,14 +44,18 @@
             </summary>
             <div class="details-content">
                 <dl>
-                    <div>
-                        <dt>Docent:</dt>
-                        <dd>{event.performed_by ?? "Prelude"}</dd>
-                    </div>
-                    <div>
-                        <dt>Student:</dt>
-                        <dd>{event.involved_party ?? "Onbekend"}</dd>
-                    </div>
+                    {#if event.performed_by}
+                        <div>
+                            <dt>Docent:</dt>
+                            <dd>{event.performed_by ?? "Prelude"}</dd>
+                        </div>
+                    {/if}
+                    {#if event.involved_party}
+                        <div>
+                            <dt>Student:</dt>
+                            <dd>{event.involved_party ?? "Onbekend"}</dd>
+                        </div>
+                    {/if}
                     <dt>details:</dt>
                     <dd>{event.note ?? "Geen details"}</dd>
                 </dl>
