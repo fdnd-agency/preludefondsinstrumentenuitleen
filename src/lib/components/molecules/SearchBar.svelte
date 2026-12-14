@@ -1,19 +1,36 @@
 <script>
+  // goto is de SvelteKit-functie om naar een andere URL te navigeren,
+  // zonder dat de hele pagina opnieuw geladen wordt
   import { goto } from "$app/navigation";
 
+  // $props() haalt de waarden op die de parent-component meegeeft.
+  // waarde is de huidige zoekterm
   let { waarde = "" } = $props();
 
+  // Hier bewaren we het ID van de timeout (zie debounce hieronder)
   let timer;
 
+  // Wordt aangeroepen bij elke toetsaanslag in het zoekveld
   function onInput(e) {
+    // Zet de vorige timer stil. Zo wordt er alleen gezocht
+    // als de gebruiker even stopt met typen (dit heet "debounce")
     clearTimeout(timer);
+
+    // e.currentTarget is het input-element waar de listener aan hangt;
+    // .value is de tekst die de gebruiker heeft ingetypt
     const term = e.currentTarget.value;
 
+    // Wacht 500ms voordat we echt zoeken. Typt de gebruiker binnen die tijd
+    // nog een letter, dan wordt deze timer hierboven weer gewist.
     timer = setTimeout(() => {
+      // Navigeer naar dezelfde pagina met ?q=zoekterm in de URL.
+      // encodeURIComponent zorgt dat speciale tekens (spaties, &, ?) veilig in de URL komen.
+      // Dit triggert in SvelteKit je load-functie, die de gefilterde data ophaalt.
       goto(`?q=${encodeURIComponent(term)}`, {
-        keepFocus: true,
-        replaceState: true,
-        noScroll: true,
+        keepFocus: true, // focus blijft in het zoekveld, zodat je door kunt typen
+        replaceState: true, // vervangt de huidige history-entry i.p.v. een nieuwe toe te voegen,
+        // zodat de terug-knop niet door elke letter heen hoeft
+        noScroll: true, // pagina scrolt niet naar boven bij het navigeren
       });
     }, 500);
   }
@@ -23,6 +40,9 @@
 <p>Bekijk de status en details van alle instrumenten in het systeem</p>
 
 <div>
+  <!-- method="GET": bij submit komt de zoekterm als ?q=... in de URL.
+       Dit werkt ook zonder JavaScript
+       role="search" vertelt screenreaders dat dit een zoekgebied is. -->
   <form method="GET" role="search">
     <button type="submit" aria-label="Zoeken">
       <svg
@@ -48,15 +68,21 @@
       </svg>
     </button>
     <label for="search" class="sr-only"></label>
+
     <input
       name="q"
       type="search"
-      id="search"
       value={waarde}
       oninput={onInput}
       required
       placeholder="Zoek op naam, merk of Eigendom.."
     />
+    <!-- Uitleg van de attributen hierboven:
+         name="q"       -> de naam van de parameter in de URL (?q=...)
+         type="search"  -> browser toont o.a. een wis-kruisje en gebruikt zoek-semantiek
+         value={waarde} -> vult het veld met de huidige zoekterm, zodat die zichtbaar blijft na het laden
+         oninput        -> Svelte 5 syntax voor het input-event; roept onInput aan bij elke wijziging
+         required       -> veld mag niet leeg zijn bij submit; zorgt ook voor de :valid styling in de CSS -->
   </form>
 </div>
 
@@ -65,6 +91,7 @@
   p {
     margin: 10px;
   }
+
   div {
     display: flex;
     justify-content: end;
@@ -81,10 +108,11 @@
     margin-right: var(--space-xl);
     border: 1px solid var(--primary-neutral);
     border-radius: var(--space-md);
+    /* color-mix mengt 40% van de kleur met transparant: een lichte, doorzichtige achtergrond */
     background: color-mix(in hsl, var(--primary-lightest) 40%, transparent);
 
     input {
-      flex: 1;
+      flex: 1; /* input neemt alle overgebleven ruimte in */
       border: none;
       background: transparent;
       outline: none;
@@ -108,16 +136,17 @@
       padding: 0;
       border: none;
       background: none;
-      cursor: pointer;
+      cursor: pointer; /* handje bij hover */
     }
 
     &:focus-within {
       box-shadow: 0 1px 8px var(--primary-neutral);
     }
   }
+
   svg {
-    color: var(--primary-darkest);
-    stroke: currentColor;
-    stroke-width: 1.7;
+    color: var(--primary-darkest); /* currentColor in het pad pakt deze kleur */
+    stroke: currentColor; /* rand om het pad in dezelfde kleur */
+    stroke-width: 1.7; /* maakt het icoon iets dikker */
   }
 </style>
