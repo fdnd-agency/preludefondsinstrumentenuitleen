@@ -40,7 +40,8 @@
   table {
     margin-inline: auto;
     border-collapse: collapse;
-    border: 1px solid color-mix(in hsl, var(--primary-lighter) 20%, transparent);
+    border: var(--space-3xs) solid
+      color-mix(in hsl, var(--primary-lighter) 20%, transparent);
 
     thead {
       background-color: color-mix(
@@ -53,18 +54,19 @@
 
     tr {
       position: relative;
-      border: 10px var(--primary-lighter);
+      border: var(--space-sm) var(--primary-lighter);
+      transition: 0.8s;
     }
     tr:has(a:hover) {
-      background-color: var(--primary-lightest);
+      transform: scale(0.9);
     }
 
     th:first-of-type {
-      border-radius: 10px 0 0 10px;
+      border-radius: var(--space-sm) 0 0 var(--space-sm);
     }
 
     th:last-of-type {
-      border-radius: 0 10px 10px 0;
+      border-radius: 0 var(--space-sm) var(--space-sm) 0;
     }
 
     tr:nth-of-type(even) {
