@@ -18,7 +18,7 @@
         const timeout = setTimeout(() => {
             visible = false;
         }, 5000);
-
+ 
         return () => clearTimeout(timeout);
     });
 
@@ -46,13 +46,11 @@
         display: grid;
         grid-template-columns: 20px min-content 1fr min-content 20px;
         container-type: inline-size;
-        position: fixed;
         padding: var(--space-md) 0 0 0;
         background-color: var(--primary-lightest);
         border-radius: var(--space-xs);
         width: clamp(340px, 90%, 600px);
-        align-content: center;
-        justify-content: left;
+        position: fixed;
         margin: 0 auto;
         left: 0;
         right: 0;
