@@ -18,6 +18,14 @@
   );
 </script>
 
+<svelte:head>
+  <title>Overzicht Instrumenten | Preludefonds</title>
+  <meta
+    name="description"
+    content="Bekijk de status en details van alle instrumenten die je kunt lenen bij het Preludefonds."
+  />
+</svelte:head>
+
 <SearchBar waarde={data.q} />
 
 <Filtered bind:selectedStatus />
