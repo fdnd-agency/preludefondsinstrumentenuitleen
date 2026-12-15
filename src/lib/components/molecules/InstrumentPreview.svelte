@@ -4,14 +4,8 @@
 </script>
 
 <a href="/details/{item.key}">
-    <Picture
-        src={item.photo}
-        width="200"
-        height="200"
-        alt="picture of {item.name}"
-    />
-
-    <p>{item.name}</p>
+    <Picture src={item.photo} width="200" height="200" alt={item.name} />
+    <p style='view-transition-name: title-{item.key};'>{item.name}</p>
     <p class={item.status?.toLowerCase().replace(" ", "-") ?? "Onbekend"}>
         {item.status ?? "Onbekend"}
     </p>

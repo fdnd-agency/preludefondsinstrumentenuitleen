@@ -29,6 +29,11 @@
     font-display: swap;
 }
 
+@view-transition {
+    navigation: auto;
+}
+
+
 html {
     /* colors */
 
@@ -296,7 +301,7 @@ h5 {
 
 /* Screenreader only class */
 
-  .sr-only {
+.sr-only {
     position: absolute;
     width: var(--space-3xs);
     height: var(--space-3xs);
@@ -306,4 +311,4 @@ h5 {
     clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
-  }
+}

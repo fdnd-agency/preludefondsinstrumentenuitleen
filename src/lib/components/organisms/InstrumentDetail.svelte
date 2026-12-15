@@ -3,12 +3,10 @@
   let { instrument } = $props();
 </script>
 
-<h1>{instrument.name}</h1>
+<h1 style='view-transition-name: title-{instrument.key};'>{instrument.name}</h1>
 <div class="container">
   <section>
-    <h2
-      class={instrument.status?.toLowerCase().replace(" ", "-") ?? "Onbekend"}
-    >
+    <h2 class={instrument.status?.toLowerCase().replace(" ", "-") ?? "Onbekend"}>
       {instrument.status ?? "Onbekend"}
     </h2>
 
@@ -112,9 +110,8 @@
     color: var(--positive-neutral);
   }
 
-  .container{
+  .container {
     container: details / inline-size;
-
   }
 
   section {
@@ -134,7 +131,7 @@
 
     h2 {
       grid-row: 2;
-    @container details (min-width: 660px) {
+      @container details (min-width: 660px) {
         grid-row: 1;
         grid-column: 2;
       }
@@ -152,14 +149,14 @@
     }
 
     dl:first-of-type {
-    @container details (min-width: 660px) {
+      @container details (min-width: 660px) {
         grid-column: 2;
         grid-row: 2;
       }
     }
 
     dl:nth-of-type(2) {
-    @container details (min-width: 660px) {
+      @container details (min-width: 660px) {
         grid-column: 2;
         grid-row: 3;
       }
@@ -170,34 +167,34 @@
       flex-direction: column;
       gap: var(--space-xs) 0;
 
-    @container details (min-width: 660px) {
+      @container details (min-width: 660px) {
         grid-column: 2;
         grid-row: 4;
       }
       a {
         width: 100%;
-    @container details (min-width: 660px) {
+        @container details (min-width: 660px) {
           width: 250px;
         }
       }
     }
 
     h3 {
-    @container details (min-width: 660px) {
+      @container details (min-width: 660px) {
         grid-column: 2;
         grid-row: 5;
         align-self: end;
       }
     }
     dl:last-of-type {
-    @container details (min-width: 660px) {
+      @container details (min-width: 660px) {
         grid-column: 2;
         grid-row: 6;
       }
     }
     .button.secondary {
       width: 100%;
-    @container details (min-width: 660px) {
+      @container details (min-width: 660px) {
         width: 250px;
         grid-column: 2;
         grid-row: 7;
@@ -206,7 +203,7 @@
     :global(picture) {
       grid-row: 1;
       height: 350px;
-    @container details (min-width: 660px) {
+      @container details (min-width: 660px) {
         grid-column: 1 / auto;
         grid-row: 1/-1;
         height: 100%;
