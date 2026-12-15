@@ -103,7 +103,7 @@
             .progress-bar {
                 height: 100%;
                 width: 100%;
-                background-color: var(--border-color);
+                background-color: var(--progress-color);
                 animation: countdown 5s forwards linear;
             }
         }
@@ -119,13 +119,13 @@
     }
 
     .success {
-        --border-color: var(--positive-neutral);
+        --progress-color: var(--positive-neutral);
         border: solid var(--space-3xs) var(--positive-neutral);
         background-color: var(--positive-lightest);
     }
 
     .error {
-        --border-color: var(--caution-neutral);
+        --progress-color: var(--caution-neutral);
         border: solid var(--space-3xs) var(--caution-neutral);
         background-color: var(--caution-lightest);
     }
