@@ -1,3 +1,4 @@
+import { setFlash } from "$lib/server/flash";
 import { error, redirect } from '@sveltejs/kit';
 
 const baseUrl = 'https://fdnd-agency.directus.app/items/preludefonds_instruments/';
@@ -32,7 +33,7 @@ export async function load({ fetch, url }) {
 }
 
 export const actions = {
-    default: async ({ request, fetch }) => {
+    default: async ({ request, fetch, cookies }) => {
         const instruments = await getInstrumentTypes(fetch);
         const form = Object.fromEntries(await request.formData());
         const get = (field) => String(form[field] ?? '').trim();
@@ -90,7 +91,7 @@ export const actions = {
         }
 
         const url = new URL(request.url);
-
-        redirect(303, `${url.pathname}?success`);
+        setFlash(cookies, 'success', 'Het instrument is aangemaakt')
+        redirect(303, `${url.pathname}`);
     }
 };

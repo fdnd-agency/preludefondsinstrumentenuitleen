@@ -1,8 +1,9 @@
 <script>
 	import favicon from "$lib/assets/icons/favicon.svg";
-	import "../app.css";
 	import Header from "$lib/components/organisms/Header.svelte";
-	let { children } = $props();
+	import FlashMessage from "$lib/components/atoms/FlashMessage.svelte";
+	import "../app.css";
+	let { children, data } = $props();
 </script>
 
 <svelte:head>
@@ -11,6 +12,7 @@
 <Header />
 
 <main>
+	<FlashMessage message={data.flash}/>
 	{@render children()}
 </main>
 
