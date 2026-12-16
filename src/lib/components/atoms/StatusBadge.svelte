@@ -31,22 +31,18 @@
     display: flex;
     justify-content: space-between;
     padding: var(--space-sm);
-    border: 1px solid var(--_border-color);
-    border-radius: var(--space-2xs);
+    border-radius: var(--space-md);
     background-color: var(--_background-color);
 
     &.available {
-      --_border-color: var(--positive-neutral);
       --_background-color: var(--positive-lightest);
     }
 
     &.on-loan {
-      --_border-color: var(--caution-neutral);
       --_background-color: var(--caution-lightest);
     }
 
     &.repair {
-      --_border-color: var(--tertiary-neutral);
       --_background-color: var(--tertiary-lightest);
     }
   }
