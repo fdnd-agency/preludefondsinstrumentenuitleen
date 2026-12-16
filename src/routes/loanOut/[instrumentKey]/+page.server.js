@@ -1,5 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import { logActivity } from '$lib/server/activity';
+import { setFlash } from "$lib/server/flash";
 
 export async function load({ fetch, params }) {
     const res = await fetch(
@@ -13,7 +14,7 @@ export async function load({ fetch, params }) {
 }
 
 export const actions = {
-    loanOut: async ({ request, params }) => {
+    loanOut: async ({ request, params, cookies }) => {
         const currentDate = new Date().toISOString();
         const formData = await request.formData();
 
@@ -45,6 +46,7 @@ export const actions = {
         }
 
         await logActivity(id, performedBy, involvedParty, note, "uitlenen");
-        redirect(303, `/details/${params.instrumentKey}?success=loaned-out`);
+        setFlash(cookies, 'success', 'Het instrument is uitgeleend!')
+        redirect(303, `/details/${params.instrumentKey}`);
     },
 }

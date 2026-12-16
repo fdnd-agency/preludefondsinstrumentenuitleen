@@ -1,3 +1,4 @@
+import { setFlash } from "$lib/server/flash";
 import { json } from "@sveltejs/kit";
 import { fail, redirect } from "@sveltejs/kit";
 import { logActivity } from "$lib/server/activity";
@@ -47,7 +48,7 @@ function makeKey(name) {
 }
 
 export const actions = {
-    edit: async ({ request, params }) => {
+    edit: async ({ request, params, cookies }) => {
         const formData = await request.formData();
 
         const id = formData.get("id")
@@ -113,6 +114,7 @@ export const actions = {
             console.error(error);
         }
 
+
         const performedBy = null
         const involvedParty = null
         const labels = {
@@ -134,8 +136,8 @@ export const actions = {
             .join(", ");
 
         await logActivity(id, performedBy, involvedParty, note, "edit");
-
-        redirect(303, `/details/${data.key}?success=edit`);
+      
+        setFlash(cookies, 'success', 'Het instrument is bijgewerkt')
+        redirect(303, `/details/${data.key}`);
     }
-
 }
