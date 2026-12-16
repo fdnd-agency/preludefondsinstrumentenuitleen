@@ -55,7 +55,7 @@
     tr {
       position: relative;
       border: var(--space-sm) var(--primary-lighter);
-      transition: 0.8s;
+      transition: 0.5s;
     }
     tr:has(a:hover) {
       transform: scale(0.9);
