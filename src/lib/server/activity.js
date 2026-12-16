@@ -32,3 +32,4 @@ export async function logActivity(id, performedBy, involvedParty, note, typeActi
 // innemen
 // uitlenen
 // schade
+// edit
