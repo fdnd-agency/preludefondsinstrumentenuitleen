@@ -12,50 +12,89 @@
     };
 
     let { log } = $props();
+
+    const pageSize = 10;
+
+    let page = $state(1);
+    let totalPages = $derived(Math.ceil(log.length / pageSize));
+    let currentPage = $derived(
+        totalPages === 0 ? 0 : Math.min(page, totalPages)
+    );
+    let visibleLog = $derived(
+        log.slice(
+            Math.max(0, currentPage - 1) * pageSize,
+            Math.max(0, currentPage) * pageSize
+        )
+    );
 </script>
 
 <section>
     <h2>Activiteiten</h2>
-    {#each log as event}
-        <details>
-            <summary>
-                <h3>
-                    <img
-                        src={icons[event.type_action?.toLowerCase()] ??
-                            Onbekend}
-                        alt=""
-                        width="30"
-                    />
-                    {event.type_action ?? "onbekend"}
-                </h3>
-                <p>
-                    {new Date(event.date_created).toLocaleTimeString("nl-NL", {
-                        hour: "2-digit",
-                        minute: "2-digit",
-                    })}
-                    {new Date(event.date_created).toLocaleDateString("nl-NL", {
-                        day: "2-digit",
-                        month: "short",
-                        year: "numeric",
-                    })}
-                </p>
-            </summary>
-            <div class="details-content">
-                <dl>
-                    <div>
-                        <dt>Docent:</dt>
-                        <dd>{event.performed_by ?? "Prelude"}</dd>
-                    </div>
-                    <div>
-                        <dt>Student:</dt>
-                        <dd>{event.involved_party ?? "Onbekend"}</dd>
-                    </div>
-                    <dt>details:</dt>
-                    <dd>{event.note ?? "Geen details"}</dd>
-                </dl>
-            </div>
-        </details>
-    {/each}
+
+    {#if log.length === 0}
+        <p>Geen activiteiten.</p>
+    {:else}
+        {#each visibleLog as event}
+            <details>
+                <summary>
+                    <h3>
+                        <img
+                            src={icons[event.type_action?.toLowerCase()] ??
+                                Onbekend}
+                            alt=""
+                            width="30"
+                        />
+                        {event.type_action ?? "onbekend"}
+                    </h3>
+                    <p>
+                        {new Date(event.date_created).toLocaleTimeString("nl-NL", {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                        })}
+                        {new Date(event.date_created).toLocaleDateString("nl-NL", {
+                            day: "2-digit",
+                            month: "short",
+                            year: "numeric",
+                        })}
+                    </p>
+                </summary>
+                <div class="details-content">
+                    <dl>
+                        <div>
+                            <dt>Docent:</dt>
+                            <dd>{event.performed_by ?? "Prelude"}</dd>
+                        </div>
+                        <div>
+                            <dt>Student:</dt>
+                            <dd>{event.involved_party ?? "Onbekend"}</dd>
+                        </div>
+                        <dt>details:</dt>
+                        <dd>{event.note ?? "Geen details"}</dd>
+                    </dl>
+                </div>
+            </details>
+        {/each}
+
+        <nav>
+            <button
+                type="button"
+                onclick={() => (page = currentPage - 1)}
+                disabled={currentPage <= 1}
+            >
+                Vorige
+            </button>
+
+            <span>Pagina {currentPage} van {totalPages}</span>
+
+            <button
+                type="button"
+                onclick={() => (page = currentPage + 1)}
+                disabled={currentPage >= totalPages}
+            >
+                Volgende
+            </button>
+        </nav>
+    {/if}
 </section>
 
 <style>
@@ -182,6 +221,7 @@
             }
         }
     }
+
     @supports not (interpolate-size: allow-keywords) {
         .details-content {
             min-height: 0;
