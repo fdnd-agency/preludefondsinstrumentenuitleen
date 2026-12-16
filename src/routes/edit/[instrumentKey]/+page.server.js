@@ -1,6 +1,7 @@
 import { setFlash } from "$lib/server/flash";
 import { json } from "@sveltejs/kit";
 import { fail, redirect } from "@sveltejs/kit";
+import { logActivity } from "$lib/server/activity";
 
 export async function load({ fetch, params, url }) {
     const res = await fetch(
@@ -73,7 +74,7 @@ export const actions = {
                 ])
         );
 
-        // check of er al een isntrument is met de key
+        // check of er al een instrument is met de key
         if (data.name) {
             data.key = makeKey(data.name);
 
@@ -113,6 +114,29 @@ export const actions = {
             console.error(error);
         }
 
+
+        const performedBy = null
+        const involvedParty = null
+        const labels = {
+            name: "Naam",
+            instrument: "Instrument",
+            property: "Eigenschap",
+            storage_room: "Opslagruimte",
+            brand: "Merk",
+            serial_number: "Serienummer",
+            details: "Details"
+        };
+
+        const note = Object.entries(fields)
+            // haal lege waarden weg 
+            .filter(([key, value]) => value !== null && value !== "")
+            // match de engelse labels aan de nederlandse
+            .map(([key, value]) => `${labels[key] || key}: ${value}`)
+            // voeg alles samen en voeg een , tussen de entries in
+            .join(", ");
+
+        await logActivity(id, performedBy, involvedParty, note, "edit");
+      
         setFlash(cookies, 'success', 'Het instrument is bijgewerkt')
         redirect(303, `/details/${data.key}`);
     }
