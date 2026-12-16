@@ -4,7 +4,7 @@
      const imgURL = "https://fdnd-agency.directus.app/assets/" + src;
 </script>
 
-<picture>
+<picture   style:view-transition-name={`picture-${alt?.toLowerCase().replaceAll(' ', '-')}`}>
     <source
         srcset={`${imgURL}?width=${width}&height=${height}&format=avif&quality=70`}
         type="image/avif"
