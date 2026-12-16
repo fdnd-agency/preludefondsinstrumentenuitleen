@@ -55,10 +55,10 @@
     tr {
       position: relative;
       border: var(--space-sm) var(--primary-lighter);
-      transition: 0.5s;
+      transition: 0.3s ease-out;
     }
     tr:has(a:hover) {
-      transform: scale(0.9);
+      transform: translateY(calc(var(--space-2xs) * -1));
     }
 
     th:first-of-type {
