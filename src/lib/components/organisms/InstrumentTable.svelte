@@ -26,6 +26,10 @@
           <td>{brand ?? "onbekend"}</td>
           <td>{property ?? "onbekend"}</td>
         </tr>
+      {:else}
+        <tr>
+          <td colspan="4">Geen instrumenten gevonden</td>
+        </tr>
       {/each}
     </tbody>
   </table>

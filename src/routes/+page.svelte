@@ -5,6 +5,7 @@
   import notDisturnIcon from "$lib/assets/icons/do_not_disturb_on.svg";
   import alertIcon from "$lib/assets/icons/alert-triangle.svg";
   import arrowicon from "$lib/assets/icons/arrow.svg";
+  import SearchBar from "$lib/components/molecules/SearchBar.svelte";
 
   let { data } = $props();
 
@@ -16,6 +17,16 @@
     ),
   );
 </script>
+
+<svelte:head>
+  <title>Overzicht Instrumenten | Preludefonds</title>
+  <meta
+    name="description"
+    content="Bekijk de status en details van alle instrumenten die je kunt lenen bij het Preludefonds."
+  />
+</svelte:head>
+
+<SearchBar waarde={data.q} />
 
 <Filtered bind:selectedStatus />
 
