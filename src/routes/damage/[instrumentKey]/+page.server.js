@@ -1,5 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import { logActivity } from '$lib/server/activity';
+import { setFlash } from "$lib/server/flash";
 
 export async function load({ fetch, params }) {
     const res = await fetch(
@@ -13,7 +14,7 @@ export async function load({ fetch, params }) {
 }
 
 export const actions = {
-    reportDamage: async ({ request, params }) => {
+    reportDamage: async ({ request, params, cookies }) => {
         const formData = await request.formData();
 
         const id = formData.get('id')
@@ -22,6 +23,7 @@ export const actions = {
         const note = formData.get('note');
 
         await logActivity(id, performedBy, involvedParty, note, "schade")
-        redirect(303, `/details/${params.instrumentKey}?success=damage-reported`);
+        setFlash(cookies, 'success', 'De schade is gemeld')
+        redirect(303, `/details/${params.instrumentKey}`);
     }
 }

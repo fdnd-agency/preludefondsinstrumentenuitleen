@@ -1,10 +1,11 @@
 <script>
 	import favicon from "$lib/assets/icons/favicon.svg";
-	import "../app.css";
 	import Header from "$lib/components/organisms/Header.svelte";
+	import FlashMessage from "$lib/components/atoms/FlashMessage.svelte";
+	import "../app.css";
 	import { onNavigate } from "$app/navigation";
-	let { children } = $props();
-
+	let { children, data } = $props();
+ 
 	onNavigate((navigation) => {
 		if (!document.startViewTransition) return;
 
@@ -23,6 +24,7 @@
 <Header />
 
 <main>
+	<FlashMessage message={data.flash}/>
 	{@render children()}
 </main>
 

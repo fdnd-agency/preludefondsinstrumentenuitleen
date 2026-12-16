@@ -1,5 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import { logActivity } from '$lib/server/activity';
+import { setFlash } from "$lib/server/flash";
 
 export async function load({ fetch, params }) {
     const res = await fetch(
@@ -13,9 +14,9 @@ export async function load({ fetch, params }) {
 }
 
 export const actions = {
-    takeBack: async ({ request, params }) => {
+    takeBack: async ({ request, params, cookies }) => {
         const formData = await request.formData();
-        
+
         const id = formData.get('id')
         const performedBy = formData.get('performed_by');
         const involvedParty = formData.get('involved_party');
@@ -43,7 +44,8 @@ export const actions = {
             }
         }
         await logActivity(id, performedBy, involvedParty, note, "innemen");
-        redirect(303, `/details/${params.instrumentKey}?success=take-back`);
+        setFlash(cookies, 'success', 'Het instrument is ingenomen!')
+        redirect(303, `/details/${params.instrumentKey}`);
     },
 
 }
